@@ -43,9 +43,7 @@ public final class EngineManager implements AutoCloseable {
         this.searchTimeoutMs = config.searchTimeoutMs();
     }
 
-    public interface Callback {
-        void onResult(AnalysisResult result);
-    }
+    public interface Callback { void onResult(AnalysisResult result); }
 
     public void initialize() {
         synchronized (lock) {
@@ -113,13 +111,12 @@ public final class EngineManager implements AutoCloseable {
         }
         long requestId = generation.incrementAndGet();
         synchronized (lock) {
-            if (searching) cancelSearch();
+            // Stop old search without incrementing generation a second time.
+            if (searching) requestStop();
         }
         executor.submit(() -> {
-            if (closed || requestId != generation.get()) {
-                callback.onResult(AnalysisResult.failure(fen, "Superseded"));
-                return;
-            }
+            // Obsolete requests must not publish a failure over the latest UI.
+            if (closed || requestId != generation.get()) return;
             AnalysisResult result = runAnalysis(requestId, fen, depth, movetimeMs, multipv);
             if (!closed && requestId == generation.get()) callback.onResult(result);
         });
@@ -171,18 +168,20 @@ public final class EngineManager implements AutoCloseable {
         }
     }
 
-    private void cancelSearch() {
+    private void requestStop() {
         EngineTransport t = transport;
         if (t != null && !closed) {
             try { t.send("stop"); }
             catch (Exception e) { lastError = e.getMessage(); }
         }
-        generation.incrementAndGet();
     }
 
-    public void stop() {
-        synchronized (lock) { if (searching) cancelSearch(); }
+    private void cancelSearch() {
+        generation.incrementAndGet();
+        requestStop();
     }
+
+    public void stop() { synchronized (lock) { if (searching) cancelSearch(); } }
 
     public void restart() {
         synchronized (lock) {
