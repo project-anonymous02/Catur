@@ -9,9 +9,9 @@ targets = []
 for path in files:
     rel = str(path).lower()
     name = path.name.lower()
-    if (name in {"realgameactivity.smali", "realgameviewmodel.smali", "gameenddata.smali", "chessboardview.smali"}
+    if (name in {"realgameactivity.smali", "realgameviewmodel.smali", "gameenddata.smali", "chessboardview.smali", "cbviewmodel.smali"}
         or "movehistory" in rel or "pgn" in name or "chessboardstateholder" in name
-        or "/chessboard/vm/movesinput/" in rel or "/chessboard/vm/history/" in rel
+        or "/chessboard/vm/" in rel or "/chessboard/v2/" in rel
         or "/chessboard/view/" in rel):
         targets.append(path)
 emit("SMALI FILE COUNT: %d" % len(files))
