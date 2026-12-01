@@ -1,0 +1,91 @@
+name: Build modified Chess.com APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/native-chesscom-engine-bridge]
+    paths:
+      - 'integration/injected/**'
+      - 'scripts/patch_chesscom_dex.py'
+      - '.github/workflows/build-chesscom-mod.yml'
+permissions:
+  contents: read
+  actions: write
+jobs:
+  patched-apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platforms;android-35 build-tools;35.0.0
+      - name: Install smali tools
+        run: |
+          curl -fsSL https://repo.maven.apache.org/maven2/org/smali/baksmali/2.5.2/baksmali-2.5.2.jar -o baksmali.jar
+          curl -fsSL https://repo.maven.apache.org/maven2/org/smali/smali/2.5.2/smali-2.5.2.jar -o smali.jar
+      - name: Download and verify original Chess.com APK
+        run: |
+          python - <<'PY'
+          import urllib.request,re,hashlib
+          file_id='1PQqmt5XNPtsiNZfetNL3uA6ouETPiIce'
+          url='https://drive.google.com/uc?export=download&id='+file_id
+          req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'})
+          with urllib.request.urlopen(req,timeout=60) as r: data=r.read()
+          if not data.startswith(b'PK'):
+              page=data.decode('utf-8','replace')
+              match=re.search(r'name="uuid" value="([^"]+)"',page)
+              if not match: raise SystemExit('Google Drive confirmation token not found')
+              url='https://drive.usercontent.google.com/download?id='+file_id+'&export=download&confirm=t&uuid='+match.group(1)
+              req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'})
+              with urllib.request.urlopen(req,timeout=180) as r: data=r.read()
+          digest=hashlib.sha256(data).hexdigest()
+          expected='4e9400fe3c8309a8e8d29fe3e6988ccac761f1f53dd41984fda4e72cbc436db2'
+          if digest != expected: raise SystemExit(f'Original APK hash mismatch: {digest}')
+          open('chesscom-original.apk','wb').write(data)
+          print('Verified original APK:',len(data),'bytes',digest)
+          PY
+      - name: Disassemble DEX and inject native panel hooks
+        run: |
+          mkdir -p dex-input
+          unzip -p chesscom-original.apk classes3.dex > dex-input/classes3.dex
+          unzip -p chesscom-original.apk classes5.dex > dex-input/classes5.dex
+          java -jar baksmali.jar disassemble dex-input/classes3.dex -o smali3
+          java -jar baksmali.jar disassemble dex-input/classes5.dex -o smali5
+          python scripts/patch_chesscom_dex.py smali3 smali5
+          java -jar smali.jar assemble smali3 -o classes3.patched.dex
+          java -jar smali.jar assemble smali5 -o classes5.patched.dex
+      - name: Compile injected Android UI into multidex
+        run: |
+          mkdir -p injected-classes dex-output
+          javac -source 8 -target 8 -Xlint:deprecation -cp "$ANDROID_HOME/platforms/android-35/android.jar" -d injected-classes $(find integration/injected/src/main/java -name '*.java')
+          "$ANDROID_HOME/build-tools/35.0.0/d8" --min-api 26 --lib "$ANDROID_HOME/platforms/android-35/android.jar" --output dex-output $(find injected-classes -name '*.class')
+          test -s dex-output/classes.dex
+      - name: Repackage and sign modified Chess.com APK
+        run: |
+          python - <<'PY'
+          import zipfile,os
+          src='chesscom-original.apk'; dst='ChessCom-Stockfish19Lite-mod-debug-unsigned.apk'
+          replacements={'classes3.dex':'classes3.patched.dex','classes5.dex':'classes5.patched.dex','classes9.dex':'dex-output/classes.dex'}
+          with zipfile.ZipFile(src) as zin, zipfile.ZipFile(dst,'w') as zout:
+              for item in zin.infolist():
+                  if item.filename in replacements or item.filename.startswith('META-INF/'):
+                      continue
+                  zout.writestr(item,zin.read(item.filename))
+              for name,path in replacements.items():
+                  zout.write(path,name,compress_type=zipfile.ZIP_DEFLATED)
+          print('Repacked APK')
+          PY
+          keytool -genkeypair -v -keystore catur-debug.jks -storepass android -keypass android -alias catur -keyalg RSA -keysize 2048 -validity 10000 -dname 'CN=Catur Debug,O=Catur,C=ID'
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign --ks catur-debug.jks --ks-pass pass:android --key-pass pass:android --out ChessCom-Stockfish19Lite-mod-debug.apk ChessCom-Stockfish19Lite-mod-debug-unsigned.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs ChessCom-Stockfish19Lite-mod-debug.apk
+          unzip -l ChessCom-Stockfish19Lite-mod-debug.apk | grep -E 'classes(3|5|9)\\.dex'
+          sha256sum ChessCom-Stockfish19Lite-mod-debug.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chesscom-modified-debug-apk
+          path: ChessCom-Stockfish19Lite-mod-debug.apk
+          retention-days: 14
