@@ -60,10 +60,15 @@ jobs:
           name: chesscom-internals-inspection
           path: chesscom-internals.txt
           retention-days: 7
+      - name: Compile and run chess-core PGN replay tests
+        run: |
+          mkdir -p core-test-classes
+          javac -source 8 -target 8 -d core-test-classes $(find chess-core/src/main/java chess-core/src/test/java tests/src -name '*.java')
+          java -cp core-test-classes com.catur.chess.ChessCoreTest
       - name: Compile injected Android UI into multidex
         run: |
           mkdir -p injected-classes dex-output
-          javac -source 8 -target 8 -Xlint:deprecation -cp "$ANDROID_HOME/platforms/android-35/android.jar" -d injected-classes $(find integration/injected/src/main/java -name '*.java')
+          javac -source 8 -target 8 -Xlint:deprecation -cp "$ANDROID_HOME/platforms/android-35/android.jar" -d injected-classes $(find chess-core/src/main/java integration/injected/src/main/java -name '*.java')
           "$ANDROID_HOME/build-tools/35.0.0/d8" --min-api 26 --lib "$ANDROID_HOME/platforms/android-35/android.jar" --output dex-output $(find injected-classes -name '*.class')
           test -s dex-output/classes.dex
       - name: Rebuild patched Chess.com resources and DEX
