@@ -2,8 +2,8 @@
 import pathlib,re,sys
 board_root=pathlib.Path(sys.argv[1])
 activity_root=pathlib.Path(sys.argv[2])
-board=list(board_root.rglob('ChessBoardView.smali'))
-activity=list(activity_root.rglob('RealGameActivity.smali'))
+board=[p for p in board_root.rglob('ChessBoardView.smali') if p.as_posix().endswith('/com/chess/chessboard/view/ChessBoardView.smali')]
+activity=[p for p in activity_root.rglob('RealGameActivity.smali') if p.as_posix().endswith('/com/chess/realchess/ui/game/RealGameActivity.smali')]
 if len(board)!=1 or len(activity)!=1: raise SystemExit(f'Expected unique ChessBoardView and RealGameActivity; got {board}, {activity}')
 
 def patch_method(path, signature, transform):
