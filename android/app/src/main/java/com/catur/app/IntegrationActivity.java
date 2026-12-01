@@ -4,7 +4,6 @@ import android.app.Activity;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
-import android.provider.Settings;
 import android.view.Gravity;
 import android.widget.Button;
 import android.widget.EditText;
@@ -15,7 +14,6 @@ import android.widget.TextView;
 import com.catur.android.ChessComAndroidProvider;
 import com.catur.android.ChessComPositionAdapter;
 import com.catur.android.IntegrationStateStore;
-import com.catur.android.PositionSyncController;
 import com.catur.android.SharedContent;
 
 public final class IntegrationActivity extends Activity {
@@ -57,12 +55,6 @@ public final class IntegrationActivity extends Activity {
         retryButton.setText("Retry last position");
         retryButton.setOnClickListener(v -> retry());
         root.addView(retryButton);
-
-        Button settingsButton = new Button(this);
-        settingsButton.setText("Accessibility settings");
-        settingsButton.setOnClickListener(v ->
-                startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)));
-        root.addView(settingsButton);
 
         Button shareButton = new Button(this);
         shareButton.setText("Share PGN from Chess.com to Catur");
@@ -111,18 +103,16 @@ public final class IntegrationActivity extends Activity {
 
     private void render() {
         IntegrationStateStore store = IntegrationStateStore.instance();
-        PositionSyncController.IntegrationStatus sync = store.syncStatus();
         ChessComPositionAdapter.AdaptedPosition position = store.lastPosition();
-        String connected = sync == null ? "UNKNOWN" : sync.state().name();
-        status.setText("Chess.com app integration: " + connected
-                + "\nDetected position: " + (position == null ? "none" : position.fen().toFen())
+        status.setText("Position import: READY"
+                + "\nImported position: " + (position == null ? "none" : position.fen().toFen())
                 + "\nFEN metadata: " + (position == null ? "n/a"
                 : (position.metadataComplete() ? "complete" : "INCOMPLETE — estimate only")));
         String time = store.lastUpdateMs() == 0 ? "never" : String.valueOf(store.lastUpdateMs());
         detail.setText("Last synchronization: " + time
                 + "\nChannel: " + store.lastChannel()
                 + "\nError: " + (store.lastError().isEmpty() ? "none" : store.lastError())
-                + "\nAccessibility service must be enabled in Android settings to read board nodes."
-                + "\nNo website, WebView or DOM is used.");
+                + "\nImport positions by pasting FEN/PGN or sharing a game file."
+                + "\nNo accessibility service, website, WebView or DOM is used.");
     }
 }
