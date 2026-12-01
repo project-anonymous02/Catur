@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Catur</string>
+    <string name="accessibility_description">Reads chessboard accessibility nodes from the Chess.com Android app when you enable this service. No other app is monitored.</string>
+</resources>

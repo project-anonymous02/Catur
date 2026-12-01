@@ -53,3 +53,17 @@ Date: 2026-12-01 (UTC).
 
 - No Android SDK/NDK or device: Android build and runtime remain unverified.
 - Automatic live-position extraction remains blocked by the target's external surface.
+
+---
+
+## Android-app integration pass (same date)
+
+- Reassessed all existing docs, providers, tests and CI. No website/DOM/WebView code existed in Catur; documentation was corrected where it implied a live automatic connection or referenced nonexistent `PositionInput` types.
+- Investigated APK accessibility surface: decoded `page_chessboard_with_accessibility_announcer.xml` (invisible live-region TextView), DEX evidence for `ChessBoardView.getAccessibilityAnnouncementsEnabled`, `com.chess.chessboard.accessibility.b.getVisibleVirtualViews`, `CheckState`, piece enums, `DailyPuzzleA11yAnnouncer.kt`, `getPositionDescription`. Exact node text remains unverified without a device.
+- Added `docs/CHESSCOM_ANDROID_INTEGRATION.md` and `docs/ANDROID_ACCESSIBILITY.md`.
+- Added portable module `android/integration/` with `SharedContent`, `NodeSnapshot`, `BoardObservation`, `AccessibilityBoardParser`, `ChessComAndroidProvider`, `PositionSyncController`, `IntegrationStateStore`, `ChessComPositionAdapter`.
+- Added Android-only companion sources under `android/app/` (manifest, share/view activity, accessibility service, integration UI). These are deliberately excluded from the portable test compilation.
+- Enhanced `PositionNormalizer` with explicit board-dimension validation and metadata-completeness tracking.
+- Defects found and fixed during tests: inverted FEN rank order, missing rank separator, incorrect flipped-orientation expectations, wrong fullmove expectation, missing `Intent` import.
+- Final full test run: **138 checks passed, 0 failed** across 7 suites.
+- No APK modification, no website integration, no fabricated API. Original APK hash rechecked.

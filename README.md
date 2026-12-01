@@ -6,15 +6,15 @@ Catur does **not** modify, repackage or instrument the supplied Chess.com APK (`
 
 ## Why it exists
 
-ChessPilot-Copy (the reference project) works inside a WebView it owns and reads Chess.com's DOM. Catur targets the **installed Chess.com application** instead. Static analysis proved that this app exposes no exported content provider, service, receiver or API for a live position. Catur therefore implements the only honest external channels — explicit FEN/PGN sharing, clipboard/manual input and file import — and clearly marks automatic live extraction as blocked.
+Catur targets the **installed Chess.com Android application** (`com.chess`), never its website. There is no WebView, DOM, browser extension or website API anywhere in Catur. The app exposes no exported position API, so Catur uses Android platform channels: `ACTION_SEND`/`ACTION_VIEW` sharing, an optional user-enabled Accessibility Service restricted to `com.chess`, and manual/file import. Accessibility-derived board positions are explicitly labelled incomplete because the target does not expose FEN metadata externally.
 
 ## Architecture
 
 ```
-Chess.com APK (unchanged)
-   |  user shares PGN / copies FEN / user enters FEN
+Chess.com Android APK (unchanged)
+   |  ACTION_SEND / ACTION_VIEW / optional accessibility nodes / manual input
    v
-Position Provider (manual | share-intent | file)
+ChessComAndroidProvider (share | view | file | manual | accessibility)
    |
    v
 Position Normalizer  (FEN / PGN / UCI sequence -> strict Fen)
@@ -61,18 +61,21 @@ Difference from ChessPilot-Copy:
 | `integration/position-provider` | Manual, share-text and file providers |
 | `integration/position-normalizer` | Detect and validate FEN / PGN / UCI input |
 | `integration/analysis-controller` | Orchestration and stale-result rejection |
+| `android/integration` | Portable Chess.com Android provider, accessibility parser, sync controller, position adapter |
+| `android/app` | Android companion app sources: share/view activity, optional accessibility service, integration UI, manifest |
 | `native/android` | Android ARM64 engine strategy and NDK notes |
 | `docs`, `analysis` | Reverse-engineering evidence and design documents |
 
 ## Position acquisition
 
-The target app has `CopyFen`, `onSharePGNClicked`, `SharePgn`, `android.intent.action.SEND` and `text/plain` internally, but no exported position API. Catur accepts:
+The target Android app has `CopyFen`, `onSharePGNClicked`, `SharePgn`, `android.intent.action.SEND` and `text/plain` internally, but no exported position API. Catur accepts:
 
 - a complete six-field FEN, preserved verbatim;
 - a PGN document (headers, comments, variations ignored; mainline replayed);
-- a UCI move sequence from the standard start position.
+- a UCI move sequence from the standard start position;
+- an optional accessibility board observation from `com.chess` (board-only, labelled incomplete).
 
-A position with unknown castling/en-passant/counters is rejected with an explicit reason, never silently completed. See `docs/POSITION_ACQUISITION.md`.
+A position with unknown castling/en-passant/counters is never silently completed and is rejected by the analysis controller. See `docs/POSITION_ACQUISITION.md`, `docs/CHESSCOM_ANDROID_INTEGRATION.md` and `docs/ANDROID_ACCESSIBILITY.md`.
 
 ## Stockfish
 
@@ -86,13 +89,13 @@ JDK 17+ and a POSIX shell. No third-party Java dependencies.
 tests/run-tests.sh
 ```
 
-All 90 checks currently pass across four suites: chess core (43), UCI parsing (19), engine manager (17), normalization/controller (11). Real-engine UCI verification was performed separately in the Composio sandbox. See `docs/BUILDING.md` and `docs/INTEGRATION.md` for the honest capability matrix.
+All 138 checks currently pass across seven suites: chess core (43), UCI parsing (19), engine manager (17), normalization/controller (11), Android share/file provider (13), accessibility parser/sync (22), position adapter (13). Real-engine UCI verification was performed separately in the Composio sandbox. See `docs/BUILDING.md` and `docs/INTEGRATION.md` for the honest capability matrix.
 
 ## Limitations
 
-- No automatic live-position extraction (blocked by the target app's lack of an exported interface).
-- No Android APK is built here: no Android SDK/NDK/Gradle in this environment.
-- No physical-device or emulator test was possible.
+- Automatic exact live-position extraction is blocked by the target app's lack of an exported API; accessibility yields only board-only estimates.
+- The Android companion APK is not built here: no Android SDK/NDK/Gradle in this environment.
+- No physical-device or emulator test was possible; real accessibility node text from `com.chess` is unverified.
 - No full Dalvik bytecode decompilation; analysis artifacts are focused inventories, not fabricated method bodies.
 - Engine assistance against live human games is out of scope; use only for training, analysis and permitted contexts.
 

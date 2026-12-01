@@ -1,5 +1,7 @@
 # Reference Analysis — ChessPilot-Copy
 
+Historical note: this document records what the reference project did. Catur does **not** use its website/WebView/DOM monitoring, auto-move injection or browser concepts. Only the app-neutral design rules (strict FEN validation, labelled incomplete metadata, protocol-token handshakes, generation-based supersession, pinned engine hashes) were adapted.
+
 Repository analysed: `https://github.com/project-anonymous02/ChessPilot-Copy`
 Branch: `main`, commit `1f37cf23cc577ac2989385ceddeef9b98a1641f0` ("fix(android): restore clean activity source after malformed upload").
 Analysis date: 2026-12-01. Method: repository cloned and all 68 files read (5,018 lines) in the Composio sandbox, not README-only.

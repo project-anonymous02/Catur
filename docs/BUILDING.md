@@ -16,7 +16,12 @@
 tests/run-tests.sh
 ```
 
-The script compiles every `.java` file into `build/classes` and runs four suites: chess rules, UCI parsing, engine lifecycle/concurrency, and position normalization/controller. All tests are plain Java with a small assertion helper; no JUnit download is required.
+The script compiles every portable `.java` file into `build/classes` (Android-only sources under `android/app/src/main/java/` are excluded) and runs seven suites: chess rules (43 checks), UCI parsing (19), engine lifecycle (17), normalization/controller (11), Chess.com Android share/file provider (13), accessibility parser/sync (22), and position adapter (13). Total: 138 checks. All tests are plain Java with a small assertion helper; no JUnit download is required.
+
+### Android companion module
+
+`android/integration/` holds portable provider, parser, adapter and state classes (compiled and tested above).
+`android/app/` holds Android SDK-dependent sources: `AndroidManifest.xml`, `ChessComShareActivity`, `CaturAccessibilityService`, `IntegrationActivity`, and accessibility config resources. These are **not compiled here** because no Android SDK/Gradle is installed; see `docs/CHESSCOM_ANDROID_INTEGRATION.md`.
 
 ## 2. Stockfish 19 (host verification build)
 
