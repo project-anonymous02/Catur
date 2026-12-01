@@ -20,6 +20,8 @@ import android.widget.TextView;
 import java.lang.ref.WeakReference;
 import java.util.Map;
 import java.util.WeakHashMap;
+import java.util.ArrayList;
+import java.util.List;
 
 /** Injected native Chess.com panel. It lives in the Chess.com Activity decor tree. */
 public final class ChessComInjectedPanel {
@@ -83,9 +85,9 @@ public final class ChessComInjectedPanel {
 
     private static final class Panel {
         final Activity a; final FrameLayout decor; final LinearLayout root, body, header;
-        final TextView status, fenView, eval, best, pv, tabLabel;
+        final TextView status, fenView, eval, best, pv, tabLabel, report;
         final Button analyse, auto, human;
-        boolean expanded=true, gameEnded=false, uciSeen=false, ready=false; String fen="", pendingFen="", profile="Balanced"; int depth=14, skillLevel=10; StockfishWebEngine engine;
+        boolean expanded=true, gameEnded=false, uciSeen=false, ready=false, batchRunning=false; String fen="", profile="Balanced"; int depth=14, skillLevel=10, analysisIndex=0, currentScoreWhite=0; final List<String> positions=new ArrayList<>(); final List<Integer> evaluations=new ArrayList<>(); final List<String> bestMoves=new ArrayList<>(); StockfishWebEngine engine;
         Panel(Activity a) {
             this.a=a; decor=(FrameLayout)a.getWindow().getDecorView();
             root=new LinearLayout(a); root.setOrientation(LinearLayout.VERTICAL); root.setPadding(dp(14),dp(12),dp(14),dp(12)); root.setBackground(bg(BG,18)); root.setElevation(dp(16));
@@ -98,6 +100,7 @@ public final class ChessComInjectedPanel {
             tabLabel=label("ANALYSIS",ACCENT,11,true); tabRow.addView(tab("ANALYSIS",true)); tabRow.addView(tab("HUMAN MODE",false)); tabRow.addView(tab("AUTO MOVE",false)); tabs.addView(tabRow); body.addView(tabs,top(12));
             LinearLayout metrics=new LinearLayout(a); metrics.setGravity(Gravity.CENTER_VERTICAL); eval=label("--",ACCENT,27,true); best=label("BEST MOVE  --",TEXT,12,true); metrics.addView(eval,new LinearLayout.LayoutParams(0,-2,1)); metrics.addView(best,new LinearLayout.LayoutParams(0,-2,1.6f)); body.addView(metrics,top(12));
             pv=label("PV   Engine not started",TEXT,11,false); body.addView(pv,top(8));
+            report=label("POSITION TIMELINE\nFinish a game to build the analysis timeline.",TEXT,11,false); report.setMaxLines(9); report.setPadding(dp(10),dp(9),dp(10),dp(9)); report.setBackground(bg(SURFACE,10)); body.addView(report,top(9));
             TextView d=label("ANALYSIS DEPTH",MUTED,10,true); body.addView(d,top(12)); SeekBar depthBar=new SeekBar(a); depthBar.setMax(25); depthBar.setProgress(12); depthBar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener(){public void onProgressChanged(SeekBar s,int v,boolean u){depth=Math.max(4,v+2);}public void onStartTrackingTouch(SeekBar s){}public void onStopTrackingTouch(SeekBar s){}}); body.addView(depthBar);
             fenView=label("FEN   Waiting for board…",MUTED,9,false); fenView.setMaxLines(2); body.addView(fenView,top(7));
             LinearLayout actions=new LinearLayout(a); analyse=button("ANALYZE GAME"); actions.addView(analyse,new LinearLayout.LayoutParams(0,dp(42),1)); body.addView(actions,top(12));
@@ -111,7 +114,7 @@ public final class ChessComInjectedPanel {
             FrameLayout.LayoutParams lp=new FrameLayout.LayoutParams(-1,-2,Gravity.BOTTOM); int m=dp(10);lp.setMargins(m,m,m,dp(20));decor.addView(root,lp);
         }
         View tab(String name,boolean selected){TextView t=label(name,selected?ACCENT:TEXT,10,true);t.setPadding(dp(12),dp(8),dp(12),dp(8));t.setBackground(bg(selected?SURFACE:BG,10));return t;}
-        void position(String f){fen=f;fenView.setText("FEN   "+f);status.setText("Live board position captured · "+(gameEnded?"game ended":"game in progress"));}
+        void position(String f){fen=f;if(!gameEnded&&(positions.isEmpty()||!positions.get(positions.size()-1).equals(f)))positions.add(f);fenView.setText("FEN   "+f);status.setText("Live board position captured · "+(gameEnded?"game ended":"game in progress")+" · "+positions.size()+" positions");}
         void chooseProfile(){
             final String[] names={"Beginner","Casual","Balanced","Club","Strong","Stockfish"};
             final int[] levels={0,4,10,14,18,20};
@@ -122,16 +125,18 @@ public final class ChessComInjectedPanel {
                         status.setText("Engine profile set to "+profile+". Applies to post-game analysis only in this build.");dialog.dismiss();
                     }).setNegativeButton("Cancel",null).show();
         }
-        void startAnalysis(){pendingFen=fen;ready=false;status.setText("Starting Stockfish 19 Lite…");if(uciSeen){engine.send("setoption name Threads value 1");engine.send("setoption name Hash value 32");engine.send("setoption name Skill Level value "+skillLevel);engine.send("setoption name MultiPV value 3");engine.send("isready");} }
+        void startAnalysis(){if(positions.isEmpty()&&!fen.isEmpty())positions.add(fen);if(positions.isEmpty()){status.setText("No positions recorded for this game");return;}evaluations.clear();bestMoves.clear();analysisIndex=0;batchRunning=true;ready=false;report.setText("POSITION TIMELINE\nPreparing "+positions.size()+" captured positions…");status.setText("Starting post-game timeline analysis…");if(uciSeen){engine.send("stop");engine.send("setoption name Threads value 1");engine.send("setoption name Hash value 32");engine.send("setoption name Skill Level value "+skillLevel);engine.send("setoption name MultiPV value 1");engine.send("isready");} }
         void onUciLine(String line){
             if(line.equals("uciok")){uciSeen=true;engine.send("setoption name Threads value 1");engine.send("setoption name Hash value 32");engine.send("setoption name Skill Level value "+skillLevel);engine.send("setoption name MultiPV value 3");engine.send("isready");return;}
-            if(line.equals("readyok")){ready=true;status.setText("Stockfish 19 Lite ready · analysing completed game");if(!pendingFen.isEmpty()){engine.analyze(pendingFen,depth);pendingFen="";}return;}
-            if(line.startsWith("info ")){String[] t=line.split(" ");int d=0;String score="",variation="";for(int i=0;i<t.length;i++){if(t[i].equals("depth")&&i+1<t.length)d=parseInt(t[i+1]);if(t[i].equals("score")&&i+2<t.length){if(t[i+1].equals("cp"))score=String.format(java.util.Locale.US,"%.2f",parseInt(t[i+2])/100.0);else if(t[i+1].equals("mate"))score="#"+t[i+2];}if(t[i].equals("pv")&&i+1<t.length){StringBuilder b=new StringBuilder();for(int j=i+1;j<t.length;j++){if(b.length()>0)b.append(' ');b.append(t[j]);}variation=b.toString();break;}}if(!score.isEmpty())eval.setText(score);if(d>0)best.setText("DEPTH  "+d);if(!variation.isEmpty()){int mpv=1;for(int k=0;k<t.length-1;k++)if(t[k].equals("multipv"))mpv=parseInt(t[k+1]);pv.setText("LINE "+mpv+"   "+variation);}return;}
-            if(line.startsWith("bestmove ")){String[] t=line.split(" ");best.setText("BEST MOVE  "+(t.length>1?t[1]:"--"));status.setText("Post-game analysis complete");}
+            if(line.equals("readyok")){ready=true;status.setText("Stockfish 19 Lite ready · analysing completed game");if(batchRunning)analyzeNextPosition();return;}
+            if(line.startsWith("info ")){String[] t=line.split(" ");int d=0;String score="",variation="";for(int i=0;i<t.length;i++){if(t[i].equals("depth")&&i+1<t.length)d=parseInt(t[i+1]);if(t[i].equals("score")&&i+2<t.length){if(t[i+1].equals("cp")){int cp=parseInt(t[i+2]);score=String.format(java.util.Locale.US,"%.2f",cp/100.0);if(analysisIndex<positions.size()){String[] f=positions.get(analysisIndex).split(" ");currentScoreWhite=f.length>1&&f[1].equals("b")?-cp:cp;}}else if(t[i+1].equals("mate"))score="#"+t[i+2];}if(t[i].equals("pv")&&i+1<t.length){StringBuilder b=new StringBuilder();for(int j=i+1;j<t.length;j++){if(b.length()>0)b.append(' ');b.append(t[j]);}variation=b.toString();break;}}if(!score.isEmpty())eval.setText(score);if(d>0)best.setText("DEPTH  "+d);if(!variation.isEmpty())pv.setText("PV   "+variation);return;}
+            if(line.startsWith("bestmove ")){String[] t=line.split(" ");String move=t.length>1?t[1]:"--";best.setText("BEST MOVE  "+move);if(batchRunning){evaluations.add(currentScoreWhite);bestMoves.add(move);analysisIndex++;if(analysisIndex<positions.size()){analyzeNextPosition();}else{batchRunning=false;renderMoveReport();}}else status.setText("Post-game analysis complete");}
             if(line.startsWith("error")||line.startsWith("__ERROR__"))status.setText("Engine error: "+line);
         }
         int parseInt(String s){try{return Integer.parseInt(s);}catch(Exception e){return 0;}}
-        void finished(){gameEnded=true;status.setText("Game finished · post-game analysis available");analyse.setText("ANALYZE GAME");}
+        void analyzeNextPosition(){if(!batchRunning||analysisIndex>=positions.size())return;currentScoreWhite=0;status.setText("Analysing position "+(analysisIndex+1)+" / "+positions.size());engine.analyze(positions.get(analysisIndex),depth);}
+        void renderMoveReport(){StringBuilder b=new StringBuilder("ENGINE SUGGESTIONS · ").append(positions.size()).append(" positions\n");int shown=0;for(int i=0;i<positions.size()&&shown<8;i++){String[] f=positions.get(i).split(" ");String side=f.length>1&&f[1].equals("b")?"Black":"White";String move=i<bestMoves.size()?bestMoves.get(i):"--";String score=i<evaluations.size()?String.format(java.util.Locale.US,"%+.2f",evaluations.get(i)/100.0):"n/a";b.append(i+1).append(". ").append(side).append(" to move · best ").append(move).append(" · eval ").append(score).append("\n");shown++;}if(positions.size()>shown)b.append("… and ").append(positions.size()-shown).append(" more positions");report.setText(b.toString());status.setText("Timeline analysis complete · "+positions.size()+" positions");}
+        void finished(){gameEnded=true;status.setText("Game finished · post-game analysis available · "+positions.size()+" positions captured");analyse.setText("ANALYZE GAME");}
         void detach(){if(engine!=null)engine.close();if(root.getParent() instanceof ViewGroup)((ViewGroup)root.getParent()).removeView(root);}
         int dp(int n){return (int)(n*a.getResources().getDisplayMetrics().density+.5f);}
         LinearLayout.LayoutParams top(int n){LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-1,-2);p.topMargin=dp(n);return p;}
