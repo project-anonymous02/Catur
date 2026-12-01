@@ -10,7 +10,9 @@ for path in files:
     rel = str(path).lower()
     name = path.name.lower()
     if (name in {"realgameactivity.smali", "realgameviewmodel.smali", "gameenddata.smali", "chessboardview.smali"}
-        or "movehistory" in rel or "pgn" in name or "chessboardstateholder" in name):
+        or "movehistory" in rel or "pgn" in name or "chessboardstateholder" in name
+        or "/chessboard/vm/movesinput/" in rel or "/chessboard/vm/history/" in rel
+        or "/chessboard/view/" in rel):
         targets.append(path)
 emit("SMALI FILE COUNT: %d" % len(files))
 emit("TARGETED CLASS COUNT: %d" % len(targets))
@@ -24,7 +26,7 @@ for path in sorted(targets):
         end = source.find("\n.end method", start)
         block = source[start:end if end >= 0 else len(source)]
         sig = match.group(0)
-        if re.search(r"pgn|move|history|position|gameover|gameend|share|fen|san|notation|analysis|board", sig, re.I) or re.search(r"GameEndData|PgnDocument|ChessBoardView|MoveHistory", block):
+        if re.search(r"pgn|move|history|position|gameover|gameend|share|fen|san|notation|analysis|board|input|play", sig, re.I) or re.search(r"GameEndData|PgnDocument|ChessBoardView|MoveHistory|movesinput", block, re.I):
             emit("\n--- %s ---" % sig)
             emit(block[:10000])
     emit("[END CLASS]")

@@ -129,13 +129,15 @@ public final class ChessComInjectedPanel {
             LinearLayout metrics=new LinearLayout(a); metrics.setGravity(Gravity.CENTER_VERTICAL); eval=label("--",ACCENT,27,true); best=label("BEST MOVE  --",TEXT,12,true); metrics.addView(eval,new LinearLayout.LayoutParams(0,-2,1)); metrics.addView(best,new LinearLayout.LayoutParams(0,-2,1.6f)); body.addView(metrics,top(12));
             pv=label("PV   Engine not started",TEXT,11,false); body.addView(pv,top(8));
             openingView=label("OPENING  Waiting for game history",MUTED,10,true); body.addView(openingView,top(9));
-            report=label("GAME REVIEW\nFinish a game to build the move-by-move analysis.",TEXT,11,false); report.setMaxLines(18); report.setPadding(dp(10),dp(9),dp(10),dp(9)); report.setBackground(bg(SURFACE,10)); body.addView(report,top(9));
+            report=label("GAME REVIEW\nFinish a game to build the move-by-move analysis.",TEXT,11,false); report.setMaxLines(80); report.setPadding(dp(10),dp(9),dp(10),dp(9)); report.setBackground(bg(SURFACE,10)); body.addView(report,top(9));
             graph=new EvaluationGraphView(a); body.addView(graph,new LinearLayout.LayoutParams(-1,dp(76)));
+            TextView reviewNote=label("Engine estimates · centipawn-loss thresholds · not official Chess.com grades",MUTED,9,false); body.addView(reviewNote,top(5));
             TextView d=label("ANALYSIS DEPTH",MUTED,10,true); body.addView(d,top(12)); SeekBar depthBar=new SeekBar(a); depthBar.setMax(25); depthBar.setProgress(12); depthBar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener(){public void onProgressChanged(SeekBar s,int v,boolean u){depth=Math.max(4,v+2);}public void onStartTrackingTouch(SeekBar s){}public void onStopTrackingTouch(SeekBar s){}}); body.addView(depthBar);
             fenView=label("FEN   Waiting for board…",MUTED,9,false); fenView.setMaxLines(2); body.addView(fenView,top(7));
             LinearLayout actions=new LinearLayout(a); analyse=button("ANALYZE GAME"); actions.addView(analyse,new LinearLayout.LayoutParams(0,dp(42),1)); body.addView(actions,top(12));
             human=button("Human Mode: Balanced"); auto=button("Auto Move: Locked"); LinearLayout modes=new LinearLayout(a); modes.addView(human,new LinearLayout.LayoutParams(0,dp(40),1)); modes.addView(auto,new LinearLayout.LayoutParams(0,dp(40),1)); body.addView(modes,top(8));
-            root.addView(body);
+            ScrollView contentScroll=new ScrollView(a); contentScroll.setFillViewport(false); contentScroll.addView(body);
+            root.addView(contentScroll,new LinearLayout.LayoutParams(-1,dp(390)));
             collapse.setOnClickListener(v->{expanded=!expanded;body.setVisibility(expanded?View.VISIBLE:View.GONE);collapse.setText(expanded?"⌄":"⌃");});
             analyse.setOnClickListener(v->{if(fen.isEmpty())status.setText("No valid board position captured");else if(!gameEnded)status.setText("Analysis unlocks after the game ends or in a verified bot/practice game");else startAnalysis();});
             engine=new StockfishWebEngine(a,this::onUciLine);
