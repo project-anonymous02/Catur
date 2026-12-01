@@ -18,21 +18,21 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-}
 
-sourceSets {
-    named("main") {
-        manifest.srcFile("src/main/AndroidManifest.xml")
-        java.srcDirs(
-            "src/main/java",
-            "../integration/src/main/java",
-            "../../chess-core/src/main/java",
-            "../../engine/uci/src/main/java",
-            "../../engine/engine-manager/src/main/java",
-            "../../integration/position-provider/src/main/java",
-            "../../integration/position-normalizer/src/main/java",
-            "../../integration/analysis-controller/src/main/java"
-        )
-        res.srcDirs("src/main/res")
+    sourceSets {
+        getByName("main") {
+            manifest.srcFile("src/main/AndroidManifest.xml")
+            java.srcDirs(
+                "src/main/java",
+                "../integration/src/main/java",
+                "../../chess-core/src/main/java",
+                "../../engine/uci/src/main/java",
+                "../../engine/engine-manager/src/main/java",
+                "../../integration/position-provider/src/main/java",
+                "../../integration/position-normalizer/src/main/java",
+                "../../integration/analysis-controller/src/main/java"
+            )
+            res.srcDirs("src/main/res")
+        }
     }
 }
