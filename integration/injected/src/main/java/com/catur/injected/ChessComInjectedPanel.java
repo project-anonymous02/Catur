@@ -117,7 +117,7 @@ public final class ChessComInjectedPanel {
         final Activity a; final FrameLayout decor; final LinearLayout root, body, header;
         final TextView status, fenView, eval, best, pv, tabLabel, report, openingView;
         final Button analyse, auto, human;
-        boolean expanded=true, gameEnded=false, uciSeen=false, ready=false, batchRunning=false, autoMoveRequested=false; String fen="", profile="Balanced", pgn=""; int depth=14, skillLevel=10, analysisIndex=0, currentScoreWhite=0; final List<String> positions=new ArrayList<>(); final List<Integer> evaluations=new ArrayList<>(); final List<String> bestMoves=new ArrayList<>(); final List<String> sanMoves=new ArrayList<>(); WeakReference<View> boardRef=new WeakReference<>(null); EvaluationGraphView graph; StockfishWebEngine engine;
+        boolean expanded=true, gameEnded=false, uciSeen=false, ready=false, batchRunning=false, autoMoveRequested=false; String fen="", autoMoveFen="", profile="Balanced", pgn=""; int depth=14, skillLevel=10, analysisIndex=0, currentScoreWhite=0; final List<String> positions=new ArrayList<>(); final List<Integer> evaluations=new ArrayList<>(); final List<String> bestMoves=new ArrayList<>(); final List<String> sanMoves=new ArrayList<>(); WeakReference<View> boardRef=new WeakReference<>(null); EvaluationGraphView graph; StockfishWebEngine engine;
         Panel(Activity a) {
             this.a=a; decor=(FrameLayout)a.getWindow().getDecorView();
             root=new LinearLayout(a); root.setOrientation(LinearLayout.VERTICAL); root.setPadding(dp(14),dp(12),dp(14),dp(12)); root.setBackground(bg(BG,18)); root.setElevation(dp(16));
@@ -164,7 +164,7 @@ public final class ChessComInjectedPanel {
             if(line.equals("uciok")){uciSeen=true;engine.send("setoption name Threads value 1");engine.send("setoption name Hash value 32");engine.send("setoption name Skill Level value "+skillLevel);engine.send("setoption name MultiPV value 3");engine.send("isready");return;}
             if(line.equals("readyok")){ready=true;if(autoMoveRequested){status.setText("Stockfish ready · calculating move…");engine.analyze(fen,depth);}else{status.setText("Stockfish 19 Lite ready · analysing completed game");if(batchRunning)analyzeNextPosition();}return;}
             if(line.startsWith("info ")){String[] t=line.split(" ");int d=0;String score="",variation="";for(int i=0;i<t.length;i++){if(t[i].equals("depth")&&i+1<t.length)d=parseInt(t[i+1]);if(t[i].equals("score")&&i+2<t.length){if(t[i+1].equals("cp")){int cp=parseInt(t[i+2]);score=String.format(java.util.Locale.US,"%.2f",cp/100.0);if(analysisIndex<positions.size()){String[] f=positions.get(analysisIndex).split(" ");currentScoreWhite=f.length>1&&f[1].equals("b")?-cp:cp;}}else if(t[i+1].equals("mate")){int mate=parseInt(t[i+2]);score="#"+t[i+2];if(analysisIndex<positions.size()){String[] f=positions.get(analysisIndex).split(" ");int mateCp=mate==0?0:(mate>0?10000:-10000);currentScoreWhite=f.length>1&&f[1].equals("b")?-mateCp:mateCp;}}}if(t[i].equals("pv")&&i+1<t.length){StringBuilder b=new StringBuilder();for(int j=i+1;j<t.length;j++){if(b.length()>0)b.append(' ');b.append(t[j]);}variation=b.toString();break;}}if(!score.isEmpty())eval.setText(score);if(d>0)best.setText("DEPTH  "+d);if(!variation.isEmpty())pv.setText("PV   "+variation);return;}
-            if(line.startsWith("bestmove ")){String[] t=line.split(" ");String move=t.length>1?t[1]:"--";best.setText("BEST MOVE  "+move);if(autoMoveRequested){autoMoveRequested=false;playMoveOnBoard(move);return;}if(batchRunning){evaluations.add(currentScoreWhite);bestMoves.add(move);analysisIndex++;graph.setScores(evaluations);if(analysisIndex<positions.size()){analyzeNextPosition();}else{batchRunning=false;renderMoveReport();}}else status.setText("Post-game analysis complete");}
+            if(line.startsWith("bestmove ")){String[] t=line.split(" ");String move=t.length>1?t[1]:"--";best.setText("BEST MOVE  "+move);if(autoMoveRequested){autoMoveRequested=false;if(!fen.equals(autoMoveFen)){status.setText("Auto Move cancelled: board position changed while the engine was thinking.");return;}playMoveOnBoard(move);return;}if(batchRunning){evaluations.add(currentScoreWhite);bestMoves.add(move);analysisIndex++;graph.setScores(evaluations);if(analysisIndex<positions.size()){analyzeNextPosition();}else{batchRunning=false;renderMoveReport();}}else status.setText("Post-game analysis complete");}
             if(line.startsWith("error")||line.startsWith("__ERROR__")){autoMoveRequested=false;batchRunning=false;status.setText("Engine error: "+line);}
         }
         void requestAutoMove(){
@@ -178,7 +178,7 @@ public final class ChessComInjectedPanel {
                     .setNegativeButton("Cancel",null).show();
         }
         void beginAutoMove(){
-            autoMoveRequested=true; batchRunning=false;
+            autoMoveRequested=true; autoMoveFen=fen; batchRunning=false;
             status.setText("Auto Move · calculating the top move…");
             if(uciSeen){engine.send("stop");engine.send("isready");}
         }
@@ -307,6 +307,9 @@ public final class ChessComInjectedPanel {
 
     private static final class OpeningBook {
         private static final String[][] OPENINGS={
+            {"King's Pawn Opening","e2e4"},
+            {"Queen's Pawn Opening","d2d4"},
+            {"Réti Opening","g1f3"},
             {"Ruy Lopez","e2e4 e7e5 g1f3 b8c6 f1b5"},
             {"Italian Game","e2e4 e7e5 g1f3 b8c6 f1c4"},
             {"Four Knights Game","e2e4 e7e5 g1f3 b8c6 b1c3 g8f6"},
