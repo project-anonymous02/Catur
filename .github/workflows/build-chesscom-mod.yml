@@ -6,6 +6,7 @@ on:
     paths:
       - 'integration/injected/**'
       - 'scripts/patch_chesscom_dex.py'
+      - 'scripts/inspect_chesscom_internals.py'
       - '.github/workflows/build-chesscom-mod.yml'
 permissions:
   contents: read
@@ -51,7 +52,14 @@ jobs:
       - name: Decode Chess.com and inject native panel hooks
         run: |
           java -Xmx5g -jar apktool.jar d -f -o decoded chesscom-original.apk
+          python scripts/inspect_chesscom_internals.py decoded/smali_classes5
           python scripts/patch_chesscom_dex.py decoded/smali_classes3 decoded/smali_classes5
+      - name: Upload Chess.com internal API inspection
+        uses: actions/upload-artifact@v4
+        with:
+          name: chesscom-internals-inspection
+          path: chesscom-internals.txt
+          retention-days: 7
       - name: Compile injected Android UI into multidex
         run: |
           mkdir -p injected-classes dex-output
