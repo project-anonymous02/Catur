@@ -67,3 +67,10 @@ Date: 2026-12-01 (UTC).
 - Defects found and fixed during tests: inverted FEN rank order, missing rank separator, incorrect flipped-orientation expectations, wrong fullmove expectation, missing `Intent` import.
 - Final full test run: **138 checks passed, 0 failed** across 7 suites.
 - No APK modification, no website integration, no fabricated API. Original APK hash rechecked.
+
+
+## Task split (heavy vs light)
+
+- **Composio (heavy):** GitHub repo creation, remote repository reads/writes verification, official Stockfish download + x86_64 native build, GitHub Actions status/log inspection.
+- **Local bash (light):** APK zip/manifest/DEX inspection with custom Python parsers, Java compilation and all 138 unit checks, git staging/commit/push, secret/artifact scans.
+- Local host has JDK 17 but no Android SDK/Gradle/NDK, so the real APK build was delegated to the CI runner rather than faked locally.

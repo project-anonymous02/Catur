@@ -62,7 +62,7 @@ Difference from ChessPilot-Copy:
 | `integration/position-normalizer` | Detect and validate FEN / PGN / UCI input |
 | `integration/analysis-controller` | Orchestration and stale-result rejection |
 | `android/integration` | Portable Chess.com Android provider, accessibility parser, sync controller, position adapter |
-| `android/app` | Android companion app sources: share/view activity, optional accessibility service, integration UI, manifest |
+| `android/app` | Android companion app sources: share/view activity, optional accessibility service, integration UI, manifest; real Gradle APK build via `android/` |
 | `native/android` | Android ARM64 engine strategy and NDK notes |
 | `docs`, `analysis` | Reverse-engineering evidence and design documents |
 
@@ -94,7 +94,7 @@ All 138 checks currently pass across seven suites: chess core (43), UCI parsing 
 ## Limitations
 
 - Automatic exact live-position extraction is blocked by the target app's lack of an exported API; accessibility yields only board-only estimates.
-- The Android companion APK is not built here: no Android SDK/NDK/Gradle in this environment.
+- The Android companion APK is built in CI (`android/` Gradle project); no SDK/Gradle/NDK on this host.
 - No physical-device or emulator test was possible; real accessibility node text from `com.chess` is unverified.
 - No full Dalvik bytecode decompilation; analysis artifacts are focused inventories, not fabricated method bodies.
 - Engine assistance against live human games is out of scope; use only for training, analysis and permitted contexts.

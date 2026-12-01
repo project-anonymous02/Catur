@@ -8,7 +8,8 @@
 | POSIX shell, `sha256sum`, `curl` | Pinned engine download and verification | `sha256sum` local; `curl` in the Composio sandbox |
 | GNU make + g++/clang++ | Build host Stockfish for UCI verification | In the Composio sandbox |
 | Android SDK + NDK r27c+ | Build the ARM64 Android engine and an APK | **No — not available here** |
-| Gradle + Kotlin plugin | Optional Android application shell | **No — not available here** |
+| Gradle + Android SDK 35 | Build the real companion APK | **No locally**; CI job `android-app` builds it on ubuntu-latest |
+| Composio sandbox | Heavy GitHub API calls and Stockfish native build | Used |
 
 ## 1. Framework (portable Java 17, no external dependencies)
 
@@ -18,10 +19,19 @@ tests/run-tests.sh
 
 The script compiles every portable `.java` file into `build/classes` (Android-only sources under `android/app/src/main/java/` are excluded) and runs seven suites: chess rules (43 checks), UCI parsing (19), engine lifecycle (17), normalization/controller (11), Chess.com Android share/file provider (13), accessibility parser/sync (22), and position adapter (13). Total: 138 checks. All tests are plain Java with a small assertion helper; no JUnit download is required.
 
-### Android companion module
+### Android companion module (real Gradle app)
 
-`android/integration/` holds portable provider, parser, adapter and state classes (compiled and tested above).
-`android/app/` holds Android SDK-dependent sources: `AndroidManifest.xml`, `ChessComShareActivity`, `CaturAccessibilityService`, `IntegrationActivity`, and accessibility config resources. These are **not compiled here** because no Android SDK/Gradle is installed; see `docs/CHESSCOM_ANDROID_INTEGRATION.md`.
+`android/` is a standalone Gradle project (`settings.gradle.kts`, `build.gradle.kts`, `app/build.gradle.kts`) that assembles a real debug APK. It reuses the portable Java modules through `sourceSets` instead of duplicating code:
+
+- `android/integration/` — provider, parser, adapter, sync/state (portable, unit-tested locally);
+- `android/app/` — manifest, `ChessComShareActivity`, `CaturAccessibilityService`, `IntegrationActivity`, resources;
+- `chess-core`, `engine/uci`, `engine/engine-manager`, `integration/*` — shared Java sources.
+
+```sh
+gradle -p android --no-daemon :app:assembleDebug
+```
+
+Local build is not possible here (no SDK/Gradle). CI job `android-app` performs this heavy step on GitHub Actions and uploads `app-debug.apk`. See `docs/CHESSCOM_ANDROID_INTEGRATION.md`.
 
 ## 2. Stockfish 19 (host verification build)
 
