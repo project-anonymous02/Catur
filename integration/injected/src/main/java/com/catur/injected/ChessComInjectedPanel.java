@@ -9,6 +9,7 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.app.AlertDialog;
 import android.widget.FrameLayout;
 import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
@@ -84,7 +85,7 @@ public final class ChessComInjectedPanel {
         final Activity a; final FrameLayout decor; final LinearLayout root, body, header;
         final TextView status, fenView, eval, best, pv, tabLabel;
         final Button analyse, auto, human;
-        boolean expanded=true, gameEnded=false, uciSeen=false, ready=false; String fen="", pendingFen=""; int depth=14; StockfishWebEngine engine;
+        boolean expanded=true, gameEnded=false, uciSeen=false, ready=false; String fen="", pendingFen="", profile="Balanced"; int depth=14, skillLevel=10; StockfishWebEngine engine;
         Panel(Activity a) {
             this.a=a; decor=(FrameLayout)a.getWindow().getDecorView();
             root=new LinearLayout(a); root.setOrientation(LinearLayout.VERTICAL); root.setPadding(dp(14),dp(12),dp(14),dp(12)); root.setBackground(bg(BG,18)); root.setElevation(dp(16));
@@ -100,22 +101,32 @@ public final class ChessComInjectedPanel {
             TextView d=label("ANALYSIS DEPTH",MUTED,10,true); body.addView(d,top(12)); SeekBar depthBar=new SeekBar(a); depthBar.setMax(25); depthBar.setProgress(12); depthBar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener(){public void onProgressChanged(SeekBar s,int v,boolean u){depth=Math.max(4,v+2);}public void onStartTrackingTouch(SeekBar s){}public void onStopTrackingTouch(SeekBar s){}}); body.addView(depthBar);
             fenView=label("FEN   Waiting for board…",MUTED,9,false); fenView.setMaxLines(2); body.addView(fenView,top(7));
             LinearLayout actions=new LinearLayout(a); analyse=button("ANALYZE GAME"); actions.addView(analyse,new LinearLayout.LayoutParams(0,dp(42),1)); body.addView(actions,top(12));
-            human=button("Human Mode: OFF"); auto=button("Auto Move: OFF"); LinearLayout modes=new LinearLayout(a); modes.addView(human,new LinearLayout.LayoutParams(0,dp(40),1)); modes.addView(auto,new LinearLayout.LayoutParams(0,dp(40),1)); body.addView(modes,top(8));
+            human=button("Human Mode: Balanced"); auto=button("Auto Move: Locked"); LinearLayout modes=new LinearLayout(a); modes.addView(human,new LinearLayout.LayoutParams(0,dp(40),1)); modes.addView(auto,new LinearLayout.LayoutParams(0,dp(40),1)); body.addView(modes,top(8));
             root.addView(body);
             collapse.setOnClickListener(v->{expanded=!expanded;body.setVisibility(expanded?View.VISIBLE:View.GONE);collapse.setText(expanded?"⌄":"⌃");});
             analyse.setOnClickListener(v->{if(fen.isEmpty())status.setText("No valid board position captured");else if(!gameEnded)status.setText("Analysis unlocks after the game ends or in a verified bot/practice game");else startAnalysis();});
             engine=new StockfishWebEngine(a,this::onUciLine);
-            human.setOnClickListener(v->status.setText("Human Mode profiles are available in practice/bot games only."));
-            auto.setOnClickListener(v->status.setText("Auto Move is restricted to practice/bot games. Online human games are blocked."));
+            human.setOnClickListener(v->chooseProfile());
+            auto.setEnabled(false); auto.setAlpha(0.55f); auto.setOnClickListener(v->status.setText("Auto Move remains locked: this build cannot yet verify a bot/practice session safely."));
             FrameLayout.LayoutParams lp=new FrameLayout.LayoutParams(-1,-2,Gravity.BOTTOM); int m=dp(10);lp.setMargins(m,m,m,dp(20));decor.addView(root,lp);
         }
         View tab(String name,boolean selected){TextView t=label(name,selected?ACCENT:TEXT,10,true);t.setPadding(dp(12),dp(8),dp(12),dp(8));t.setBackground(bg(selected?SURFACE:BG,10));return t;}
         void position(String f){fen=f;fenView.setText("FEN   "+f);status.setText("Live board position captured · "+(gameEnded?"game ended":"game in progress"));}
-        void startAnalysis(){pendingFen=fen;ready=false;status.setText("Starting Stockfish 19 Lite…");if(uciSeen){engine.send("isready");} }
+        void chooseProfile(){
+            final String[] names={"Beginner","Casual","Balanced","Club","Strong","Stockfish"};
+            final int[] levels={0,4,10,14,18,20};
+            new AlertDialog.Builder(a).setTitle("Human Mode · Engine strength")
+                    .setSingleChoiceItems(names,java.util.Arrays.asList(names).indexOf(profile),(dialog,which)->{
+                        profile=names[which];skillLevel=levels[which];human.setText("Human Mode: "+profile);
+                        if(uciSeen){engine.send("stop");engine.send("setoption name Skill Level value "+skillLevel);engine.send("isready");}
+                        status.setText("Engine profile set to "+profile+". Applies to post-game analysis only in this build.");dialog.dismiss();
+                    }).setNegativeButton("Cancel",null).show();
+        }
+        void startAnalysis(){pendingFen=fen;ready=false;status.setText("Starting Stockfish 19 Lite…");if(uciSeen){engine.send("setoption name Threads value 1");engine.send("setoption name Hash value 32");engine.send("setoption name Skill Level value "+skillLevel);engine.send("setoption name MultiPV value 3");engine.send("isready");} }
         void onUciLine(String line){
-            if(line.equals("uciok")){uciSeen=true;engine.send("setoption name Threads value 1");engine.send("setoption name Hash value 32");engine.send("isready");return;}
+            if(line.equals("uciok")){uciSeen=true;engine.send("setoption name Threads value 1");engine.send("setoption name Hash value 32");engine.send("setoption name Skill Level value "+skillLevel);engine.send("setoption name MultiPV value 3");engine.send("isready");return;}
             if(line.equals("readyok")){ready=true;status.setText("Stockfish 19 Lite ready · analysing completed game");if(!pendingFen.isEmpty()){engine.analyze(pendingFen,depth);pendingFen="";}return;}
-            if(line.startsWith("info ")){String[] t=line.split(" ");int d=0;String score="",variation="";for(int i=0;i<t.length;i++){if(t[i].equals("depth")&&i+1<t.length)d=parseInt(t[i+1]);if(t[i].equals("score")&&i+2<t.length){if(t[i+1].equals("cp"))score=String.format(java.util.Locale.US,"%.2f",parseInt(t[i+2])/100.0);else if(t[i+1].equals("mate"))score="#"+t[i+2];}if(t[i].equals("pv")&&i+1<t.length){StringBuilder b=new StringBuilder();for(int j=i+1;j<t.length;j++){if(b.length()>0)b.append(' ');b.append(t[j]);}variation=b.toString();break;}}if(!score.isEmpty())eval.setText(score);if(d>0)best.setText("DEPTH  "+d);if(!variation.isEmpty())pv.setText("PV   "+variation);return;}
+            if(line.startsWith("info ")){String[] t=line.split(" ");int d=0;String score="",variation="";for(int i=0;i<t.length;i++){if(t[i].equals("depth")&&i+1<t.length)d=parseInt(t[i+1]);if(t[i].equals("score")&&i+2<t.length){if(t[i+1].equals("cp"))score=String.format(java.util.Locale.US,"%.2f",parseInt(t[i+2])/100.0);else if(t[i+1].equals("mate"))score="#"+t[i+2];}if(t[i].equals("pv")&&i+1<t.length){StringBuilder b=new StringBuilder();for(int j=i+1;j<t.length;j++){if(b.length()>0)b.append(' ');b.append(t[j]);}variation=b.toString();break;}}if(!score.isEmpty())eval.setText(score);if(d>0)best.setText("DEPTH  "+d);if(!variation.isEmpty()){int mpv=1;for(int k=0;k<t.length-1;k++)if(t[k].equals("multipv"))mpv=parseInt(t[k+1]);pv.setText("LINE "+mpv+"   "+variation);}return;}
             if(line.startsWith("bestmove ")){String[] t=line.split(" ");best.setText("BEST MOVE  "+(t.length>1?t[1]:"--"));status.setText("Post-game analysis complete");}
             if(line.startsWith("error")||line.startsWith("__ERROR__"))status.setText("Engine error: "+line);
         }
