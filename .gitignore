@@ -1,0 +1,17 @@
+.gradle/
+build/
+*.apk
+*.aab
+*.dex
+*.so
+*.nnue
+*.jar
+local.properties
+.idea/
+.vscode/
+.DS_Store
+secrets/
+*.keystore
+*.jks
+.env
+*.log

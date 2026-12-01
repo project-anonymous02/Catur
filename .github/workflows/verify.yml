@@ -1,0 +1,46 @@
+name: verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: catur-verify-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  framework:
+    name: Java 17 framework tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Run dependency-free test suites
+        run: sh tests/run-tests.sh
+
+  stockfish:
+    name: Pinned Stockfish source verification and host build
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify pinned artifacts and build host engine
+        run: sh engine/stockfish/fetch-stockfish.sh
+      - name: UCI smoke test
+        run: |
+          printf 'uci\nisready\nposition fen rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1\ngo depth 4\nquit\n' \
+            | build/stockfish/Stockfish-sf_19/src/stockfish > /tmp/catur-uci.log
+          grep -q '^id name Stockfish 19$' /tmp/catur-uci.log
+          grep -q '^uciok$' /tmp/catur-uci.log
+          grep -q '^readyok$' /tmp/catur-uci.log
+          grep -q '^bestmove ' /tmp/catur-uci.log

@@ -1,0 +1,1284 @@
+<manifest android:versionCode="280140" android:versionName="4.10.31-googleplay" android:installLocation="0" android:compileSdkVersion="36" android:compileSdkVersionCodename="16" android:requiredSplitTypes="base__abi,base__density" android:splitTypes="" package="com.chess" platformBuildVersionCode="36" platformBuildVersionName="16">
+  <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="36">
+  </uses-sdk>
+  <queries>
+    <package android:name="com.facebook.katana">
+    </package>
+    <intent>
+      <action android:name="android.settings.BLUETOOTH_SETTINGS">
+      </action>
+    </intent>
+    <intent>
+      <action android:name="android.intent.action.VIEW">
+      </action>
+      <category android:name="android.intent.category.BROWSABLE">
+      </category>
+      <data android:scheme="https">
+      </data>
+    </intent>
+    <intent>
+      <action android:name="android.intent.action.SEND">
+      </action>
+      <data android:mimeType="image/*">
+      </data>
+    </intent>
+    <intent>
+      <action android:name="org.chromium.intent.action.PAY">
+      </action>
+    </intent>
+    <intent>
+      <action android:name="org.chromium.intent.action.IS_READY_TO_PAY">
+      </action>
+    </intent>
+    <intent>
+      <action android:name="org.chromium.intent.action.UPDATE_PAYMENT_DETAILS">
+      </action>
+    </intent>
+    <intent>
+      <action android:name="com.android.vending.billing.InAppBillingService.BIND">
+      </action>
+    </intent>
+    <intent>
+      <action android:name="com.google.android.apps.play.billingtestcompanion.BillingOverrideService.BIND">
+      </action>
+    </intent>
+    <intent>
+      <action android:name="androidx.browser.customtabs.CustomTabsService">
+      </action>
+    </intent>
+    <intent>
+      <action android:name="android.intent.action.VIEW">
+      </action>
+      <category android:name="android.intent.category.BROWSABLE">
+      </category>
+      <data android:scheme="http">
+      </data>
+    </intent>
+    <intent>
+      <action android:name="android.intent.action.VIEW">
+      </action>
+      <data android:scheme="market">
+      </data>
+    </intent>
+    <intent>
+      <action android:name="android.support.customtabs.action.CustomTabsService">
+      </action>
+    </intent>
+    <intent>
+      <action android:name="android.intent.action.INSERT">
+      </action>
+      <data android:mimeType="vnd.android.cursor.dir/event">
+      </data>
+    </intent>
+    <intent>
+      <action android:name="android.intent.action.VIEW">
+      </action>
+      <data android:scheme="sms">
+      </data>
+    </intent>
+    <intent>
+      <action android:name="android.intent.action.DIAL">
+      </action>
+      <data android:path="tel:">
+      </data>
+    </intent>
+    <intent>
+      <action android:name="android.intent.action.VIEW">
+      </action>
+      <data android:scheme="https">
+      </data>
+    </intent>
+    <intent>
+      <action android:name="com.appsflyer.referrer.INSTALL_PROVIDER">
+      </action>
+    </intent>
+    <package android:name="com.instagram.android">
+    </package>
+    <package android:name="com.facebook.lite">
+    </package>
+    <package android:name="com.samsung.android.mapsagent">
+    </package>
+  </queries>
+  <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION">
+  </uses-permission>
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE">
+  </uses-permission>
+  <uses-permission android:name="android.permission.READ_CONTACTS">
+  </uses-permission>
+  <uses-permission android:name="android.permission.POST_NOTIFICATIONS">
+  </uses-permission>
+  <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED">
+  </uses-permission>
+  <uses-permission android:name="android.permission.WAKE_LOCK">
+  </uses-permission>
+  <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28">
+  </uses-permission>
+  <uses-feature android:name="android.hardware.camera" android:required="false">
+  </uses-feature>
+  <uses-feature android:name="android.hardware.screen.portrait" android:required="false">
+  </uses-feature>
+  <uses-feature android:name="android.hardware.type.pc" android:required="false">
+  </uses-feature>
+  <uses-permission android:name="com.android.vending.BILLING">
+  </uses-permission>
+  <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM">
+  </uses-permission>
+  <uses-permission android:name="android.permission.DETECT_SCREEN_CAPTURE">
+  </uses-permission>
+  <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30">
+  </uses-permission>
+  <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30">
+  </uses-permission>
+  <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" android:maxSdkVersion="30">
+  </uses-permission>
+  <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="0x00010000">
+  </uses-permission>
+  <uses-permission android:name="android.permission.BLUETOOTH_CONNECT">
+  </uses-permission>
+  <uses-permission android:name="android.permission.VIBRATE">
+  </uses-permission>
+  <uses-feature android:name="android.hardware.bluetooth" android:required="false">
+  </uses-feature>
+  <uses-feature android:name="android.hardware.bluetooth_le" android:required="false">
+  </uses-feature>
+  <uses-feature android:name="android.hardware.wifi" android:required="false">
+  </uses-feature>
+  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE">
+  </uses-permission>
+  <uses-permission android:name="android.permission.INTERNET">
+  </uses-permission>
+  <uses-feature android:name="android.hardware.microphone" android:required="false">
+  </uses-feature>
+  <uses-permission android:name="com.google.android.c2dm.permission.RECEIVE">
+  </uses-permission>
+  <uses-permission android:name="com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE">
+  </uses-permission>
+  <uses-permission android:name="com.google.android.gms.permission.AD_ID">
+  </uses-permission>
+  <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE">
+  </uses-permission>
+  <uses-permission android:name="android.permission.ACCESS_ADSERVICES_AD_ID">
+  </uses-permission>
+  <uses-permission android:name="android.permission.ACCESS_ADSERVICES_ATTRIBUTION">
+  </uses-permission>
+  <uses-permission android:name="android.permission.ACCESS_ADSERVICES_TOPICS">
+  </uses-permission>
+  <uses-permission android:name="android.permission.USE_BIOMETRIC">
+  </uses-permission>
+  <uses-permission android:name="android.permission.USE_FINGERPRINT">
+  </uses-permission>
+  <uses-permission android:name="com.amazon.privacypass.ATTEST">
+  </uses-permission>
+  <uses-permission android:name="com.samsung.android.mapsagent.permission.READ_APP_INFO">
+  </uses-permission>
+  <uses-permission android:name="com.huawei.appmarket.service.commondata.permission.GET_COMMON_DATA">
+  </uses-permission>
+  <permission android:name="com.chess.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" android:protectionLevel="0x00000002">
+  </permission>
+  <uses-permission android:name="com.chess.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION">
+  </uses-permission>
+  <uses-permission android:name="android.permission.ACCESS_WIFI_STATE">
+  </uses-permission>
+  <application android:theme="@0x7f140010" android:label="@0x7f13069a" android:icon="@0x7f100000" android:name="com.chess.MainApplication" android:allowBackup="true" android:hardwareAccelerated="true" android:supportsRtl="true" android:extractNativeLibs="true" android:fullBackupContent="@0x7f170003" android:appCategory="0" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:dataExtractionRules="@0x7f170005" android:localeConfig="@0x7f170000" android:enableOnBackInvokedCallback="false">
+    <uses-library android:name="org.apache.http.legacy" android:required="false">
+    </uses-library>
+    <activity android:theme="@0x7f140016" android:name="com.chess.splash.SplashActivity" android:exported="true" android:screenOrientation="3">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN">
+        </action>
+        <category android:name="android.intent.category.LAUNCHER">
+        </category>
+      </intent-filter>
+    </activity>
+    <activity android:theme="@0x7f140018" android:label="@0x7f13069a" android:name="com.chess.home.HomeActivity" android:exported="true" android:launchMode="2">
+      <intent-filter android:autoVerify="true">
+        <action android:name="android.intent.action.VIEW">
+        </action>
+        <category android:name="android.intent.category.DEFAULT">
+        </category>
+        <category android:name="android.intent.category.BROWSABLE">
+        </category>
+        <data android:scheme="https">
+        </data>
+        <data android:host="www.chess.com">
+        </data>
+        <data android:path="/advanced-stats">
+        </data>
+        <data android:path="/analysis">
+        </data>
+        <data android:path="/brilliant">
+        </data>
+        <data android:path="/daily-chess-puzzle">
+        </data>
+        <data android:path="/family">
+        </data>
+        <data android:path="/friends">
+        </data>
+        <data android:path="/friends/contacts">
+        </data>
+        <data android:path="/games/archive">
+        </data>
+        <data android:path="/home">
+        </data>
+        <data android:path="/home/friends/invite">
+        </data>
+        <data android:path="/insights">
+        </data>
+        <data android:path="/learn">
+        </data>
+        <data android:path="/lessons">
+        </data>
+        <data android:path="/membership">
+        </data>
+        <data android:path="/membership/no-ads">
+        </data>
+        <data android:path="/play">
+        </data>
+        <data android:path="/play/coach">
+        </data>
+        <data android:path="/play/computer">
+        </data>
+        <data android:path="/play/online">
+        </data>
+        <data android:path="/play/online/new">
+        </data>
+        <data android:path="/play/online/daily">
+        </data>
+        <data android:path="/puzzles">
+        </data>
+        <data android:path="/puzzles/learning">
+        </data>
+        <data android:path="/puzzles/rated">
+        </data>
+        <data android:path="/puzzles/rush">
+        </data>
+        <data android:path="/register">
+        </data>
+        <data android:path="/daily">
+        </data>
+        <data android:path="/year-in-chess">
+        </data>
+        <data android:path="/settings/board">
+        </data>
+        <data android:path="/settings/home">
+        </data>
+        <data android:path="/settings/profile">
+        </data>
+        <data android:path="/settings/change-phone-number">
+        </data>
+        <data android:pathPrefix="/analysis/game/daily/">
+        </data>
+        <data android:pathPrefix="/analysis/game/live/">
+        </data>
+        <data android:pathPrefix="/analysis/game/computer/">
+        </data>
+        <data android:pathPrefix="/analysis/game/coach/">
+        </data>
+        <data android:pathPrefix="/daily-chess-puzzle/">
+        </data>
+        <data android:pathPrefix="/daily/">
+        </data>
+        <data android:pathPrefix="/join/">
+        </data>
+        <data android:pathPrefix="/lessons/">
+        </data>
+        <data android:pathPrefix="/member/">
+        </data>
+        <data android:pathPrefix="/play/arena/">
+        </data>
+        <data android:pathPrefix="/play/computer">
+        </data>
+        <data android:pathPrefix="/play/tournament/">
+        </data>
+        <data android:pathPrefix="/play/match/">
+        </data>
+        <data android:pathPrefix="/tv">
+        </data>
+        <data android:pathPrefix="/game/live/">
+        </data>
+        <data android:pathPrefix="/live/game/">
+        </data>
+        <data android:pathPrefix="/game/daily/">
+        </data>
+        <data android:pathPrefix="/game/computer/">
+        </data>
+        <data android:pathPrefix="/game/coach/">
+        </data>
+        <data android:pathPrefix="/invite/friends-and-family/">
+        </data>
+        <data android:pathPrefix="/redeem/">
+        </data>
+        <data android:pathPrefix="/equip/">
+        </data>
+        <data android:pathPattern="/a/.*/analysis">
+        </data>
+      </intent-filter>
+      <intent-filter android:autoVerify="true">
+        <action android:name="android.intent.action.VIEW">
+        </action>
+        <category android:name="android.intent.category.DEFAULT">
+        </category>
+        <category android:name="android.intent.category.BROWSABLE">
+        </category>
+        <data android:scheme="https">
+        </data>
+        <data android:host="link.chess.com">
+        </data>
+      </intent-filter>
+      <intent-filter android:autoVerify="true">
+        <action android:name="android.intent.action.VIEW">
+        </action>
+        <category android:name="android.intent.category.DEFAULT">
+        </category>
+        <category android:name="android.intent.category.BROWSABLE">
+        </category>
+        <data android:scheme="https">
+        </data>
+        <data android:host="tracking.chess.com">
+        </data>
+        <data android:pathPrefix="/a/">
+        </data>
+      </intent-filter>
+      <intent-filter android:autoVerify="true">
+        <action android:name="android.intent.action.VIEW">
+        </action>
+        <category android:name="android.intent.category.DEFAULT">
+        </category>
+        <category android:name="android.intent.category.BROWSABLE">
+        </category>
+        <data android:scheme="https">
+        </data>
+        <data android:host="links.chess.com">
+        </data>
+        <data android:pathPrefix="/uni/">
+        </data>
+      </intent-filter>
+      <intent-filter android:autoVerify="true">
+        <action android:name="android.intent.action.VIEW">
+        </action>
+        <category android:name="android.intent.category.DEFAULT">
+        </category>
+        <category android:name="android.intent.category.BROWSABLE">
+        </category>
+        <data android:scheme="https" android:host="chesscom.onelink.me">
+        </data>
+      </intent-filter>
+      <meta-data android:name="default-url" android:value="https://www.chess.com">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140012" android:label="@0x7f131a6e" android:name="com.chess.features.lessons.course.LessonCourseActivity" android:parentActivityName="com.chess.home.HomeActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value="com.chess.home.HomeActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140012" android:label="@0x7f13061a" android:name="com.chess.features.play.invite.ui.PlayInviteActivity" android:parentActivityName="com.chess.home.HomeActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value="com.chess.home.HomeActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140018" android:label="@0x7f131a6f" android:name="com.chess.features.lessons.challenge.LessonChallengesActivity" android:parentActivityName="com.chess.home.HomeActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value="com.chess.home.HomeActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140018" android:label="@0x7f131a70" android:name="com.chess.features.lessons.video.LessonVideoActivity" android:parentActivityName="com.chess.features.lessons.challenge.LessonChallengesActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value=".features.lessons.challenge.LessonChallengesActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140018" android:label="@0x7f131a8a" android:name="com.chess.features.puzzles.rated.RatedPuzzlesGameActivity" android:parentActivityName="com.chess.home.HomeActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value="com.chess.home.HomeActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140018" android:label="@0x7f131a8a" android:name="com.chess.features.puzzles.learning.section.LearningSectionActivity" android:parentActivityName="com.chess.home.HomeActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value="com.chess.home.HomeActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140018" android:label="@0x7f131a87" android:name="com.chess.features.puzzles.battle.section.BattleSectionActivity" android:parentActivityName="com.chess.home.HomeActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value="com.chess.home.HomeActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140018" android:label="@0x7f131a89" android:name="com.chess.features.puzzles.rush.section.RushSectionActivity" android:parentActivityName="com.chess.home.HomeActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value="com.chess.home.HomeActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140012" android:label="@0x7f131a89" android:name="com.chess.features.puzzles.rush.game.RushPuzzlesGameActivity" android:parentActivityName="com.chess.home.HomeActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value="com.chess.home.HomeActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140012" android:label="@0x7f131a8e" android:name="com.chess.features.puzzles.review.ReviewPuzzlesActivity" android:parentActivityName="com.chess.home.HomeActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value="com.chess.home.HomeActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140012" android:label="@0x7f131a8e" android:name="com.chess.features.puzzles.rush.recent.RecentRushReviewActivity" android:parentActivityName="com.chess.features.puzzles.review.ReviewPuzzlesActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value=".features.puzzles.review.ReviewPuzzlesActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140012" android:label="@0x7f131a88" android:name="com.chess.features.puzzles.learning.game.LearningPuzzlesGameActivity" android:parentActivityName="com.chess.home.HomeActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value="com.chess.home.HomeActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140012" android:label="@0x7f131a8c" android:name="com.chess.puzzles.recent.RecentPuzzlesActivity" android:parentActivityName="com.chess.home.HomeActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value="com.chess.home.HomeActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140012" android:label="@0x7f131a87" android:name="com.chess.features.puzzles.battle.PuzzlesBattleGameActivity" android:parentActivityName="com.chess.features.puzzles.battle.section.BattleSectionActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value=".features.puzzles.battle.section.BattleSectionActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140018" android:label="@0x7f131a50" android:name="com.chess.features.puzzles.daily.NewDailyPuzzleActivity" android:windowSoftInputMode="0x00000010" android:parentActivityName="com.chess.home.HomeActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value=".home.HomeActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140018" android:label="@0x7f131a6c" android:name="com.chess.features.leaderboard.LeaderboardActivity" android:parentActivityName="com.chess.home.HomeActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value="com.chess.home.HomeActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140012" android:label="@0x7f131a63" android:name="com.chess.features.daily.DailyGameActivity" android:parentActivityName="com.chess.home.HomeActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value="com.chess.home.HomeActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140018" android:label="@0x7f131a63" android:name="com.chess.features.daily.games.DailyGamesActivity" android:parentActivityName="com.chess.home.HomeActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value="com.chess.home.HomeActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140012" android:label="@0x7f131a81" android:name="com.chess.features.daily.challenge.DailyOutgoingChallengeActivity">
+    </activity>
+    <activity android:theme="@0x7f140012" android:label="@0x7f131a71" android:name="com.chess.realchess.ui.game.RealGameActivity" android:windowSoftInputMode="0x00000010" android:parentActivityName="com.chess.home.HomeActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value="com.chess.home.HomeActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140018" android:label="@0x7f131a3a" android:name="com.chess.features.live.archive.ArchivedLiveGameActivity" android:parentActivityName="com.chess.home.HomeActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value="com.chess.home.HomeActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140018" android:label="@0x7f131a7a" android:name="com.chess.features.newgame.NewGameActivity">
+    </activity>
+    <activity android:theme="@0x7f140018" android:label="@0x7f131a66" android:name="com.chess.features.gamesetup.GameTypeActivity">
+    </activity>
+    <activity android:theme="@0x7f140018" android:label="@0x7f131a65" android:name="com.chess.features.gamesetup.GameTimeActivity">
+    </activity>
+    <activity android:theme="@0x7f140012" android:label="@0x7f131a7f" android:name="com.chess.features.odds.OddsActivity">
+    </activity>
+    <activity android:theme="@0x7f140012" android:label="@0x7f131a4c" android:name="com.chess.customgame.CustomGameActivity" android:launchMode="1">
+    </activity>
+    <activity android:theme="@0x7f140012" android:label="@0x7f131a4c" android:name="com.chess.customgame.CustomGameSimpleActivity" android:launchMode="1">
+    </activity>
+    <activity android:theme="@0x7f140018" android:label="@0x7f131a5c" android:name="com.chess.finishedgames.FinishedGamesActivity" android:parentActivityName="com.chess.home.HomeActivity">
+    </activity>
+    <activity android:theme="@0x7f140018" android:label="@0x7f131a73" android:name="com.chess.welcome.impl.authentication.login.AnyFactorLoginActivity" android:windowSoftInputMode="0x00000010">
+    </activity>
+    <activity android:theme="@0x7f140018" android:label="@0x7f131a93" android:name="com.chess.welcome.impl.SignupActivity" android:windowSoftInputMode="0x00000010">
+    </activity>
+    <activity android:theme="@0x7f140018" android:label="@0x7f131a7e" android:name="com.chess.notifications.ui.NotificationsActivity" android:parentActivityName="com.chess.home.HomeActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value="com.chess.home.HomeActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140018" android:label="@0x7f131a39" android:name="com.chess.finishedgames.ArchiveSearchActivity">
+    </activity>
+    <activity android:theme="@0x7f140605" android:label="@0x7f13069a" android:name="com.facebook.FacebookActivity" android:configChanges="0x000005b0">
+    </activity>
+    <meta-data android:name="com.facebook.sdk.ApplicationId" android:value="@0x7f130afc">
+    </meta-data>
+    <meta-data android:name="com.facebook.sdk.ClientToken" android:value="@0x7f130afe">
+    </meta-data>
+    <meta-data android:name="com.facebook.sdk.AutoLogAppEventsEnabled" android:value="false">
+    </meta-data>
+    <meta-data android:name="com.facebook.sdk.AutoInitEnabled" android:value="false">
+    </meta-data>
+    <activity android:name="com.facebook.CustomTabActivity" android:exported="true">
+      <intent-filter>
+        <action android:name="android.intent.action.VIEW">
+        </action>
+        <category android:name="android.intent.category.DEFAULT">
+        </category>
+        <category android:name="android.intent.category.BROWSABLE">
+        </category>
+        <data android:scheme="@0x7f130b16">
+        </data>
+      </intent-filter>
+      <intent-filter>
+        <action android:name="android.intent.action.VIEW">
+        </action>
+        <category android:name="android.intent.category.DEFAULT">
+        </category>
+        <category android:name="android.intent.category.BROWSABLE">
+        </category>
+        <data android:scheme="fbconnect" android:host="cct.com.chess">
+        </data>
+      </intent-filter>
+    </activity>
+    <activity android:theme="@0x7f140018" android:label="@0x7f131a3c" android:name="com.chess.features.awards.AwardsOverviewActivity">
+    </activity>
+    <activity android:theme="@0x7f140018" android:label="@0x7f13051d" android:name="com.chess.features.awards.AwardsActivity">
+    </activity>
+    <activity android:theme="@0x7f140012" android:name="com.chess.today.TodayActivity" android:parentActivityName="com.chess.home.HomeActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value="com.chess.home.HomeActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140012" android:label="@0x7f131a7b" android:name="com.chess.features.news.NewsActivity" android:parentActivityName="com.chess.home.HomeActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value="com.chess.home.HomeActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140012" android:name="com.chess.features.news.item.NewsItemCommentsActivity" android:parentActivityName="com.chess.features.news.NewsActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value=".features.news.item.NewsItemCommentsActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140012" android:name="com.chess.features.news.comment.NewsCommentEditActivity" android:parentActivityName="com.chess.features.news.item.NewsItemCommentsActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value=".features.news.item.NewsItemCommentsActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140012" android:label="@0x7f131a38" android:name="com.chess.features.forums.add.AddForumTopicActivity" android:parentActivityName="com.chess.features.forums.ForumsActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value=".features.forums.ForumsActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140012" android:label="@0x7f131a5e" android:name="com.chess.features.forums.ForumsActivity" android:parentActivityName="com.chess.home.HomeActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value="com.chess.home.HomeActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140012" android:label="@0x7f131a5e" android:name="com.chess.features.forums.comments.ForumTopicCommentsActivity" android:parentActivityName="com.chess.features.forums.ForumsActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value=".features.forums.ForumsActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140018" android:label="@0x7f131a99" android:name="com.chess.advstats.AdvStatsActivity" android:parentActivityName="com.chess.home.HomeActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value="com.chess.home.HomeActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140012" android:label="@0x7f131a99" android:name="com.chess.stats.StatsActivity" android:parentActivityName="com.chess.home.HomeActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value="com.chess.home.HomeActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140012" android:label="@0x7f131a46" android:name="com.chess.stats.compare.CompareActivity" android:parentActivityName="com.chess.profile.UserProfileActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value="com.chess.home.HomeActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140012" android:label="@0x7f131a42" android:name="com.chess.chesstv.ChessTvActivity" android:configChanges="0x00000480" android:parentActivityName="com.chess.home.HomeActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value="com.chess.home.HomeActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140012" android:label="@0x7f131a8d" android:name="com.chess.reportbug.ui.ReportBugActivity" android:windowSoftInputMode="0x00000010" android:parentActivityName="com.chess.home.HomeActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value="com.chess.home.HomeActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140018" android:label="@0x7f131a56" android:name="com.chess.endgames.home.EndgamesHomeActivity" android:parentActivityName="com.chess.home.HomeActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value="com.chess.home.HomeActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140018" android:label="@0x7f131a56" android:name="com.chess.endgames.themes.EndgameThemesActivity" android:parentActivityName="com.chess.home.HomeActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value="com.chess.home.HomeActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140018" android:label="@0x7f131a56" android:name="com.chess.endgames.setup.EndgameSetupActivity" android:parentActivityName="com.chess.home.HomeActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value="com.chess.home.HomeActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140012" android:label="@0x7f131a56" android:name="com.chess.endgames.practice.EndgamePracticeGameActivity" android:parentActivityName="com.chess.home.HomeActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value="com.chess.home.HomeActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140012" android:label="@0x7f131a56" android:name="com.chess.endgames.challenge.EndgameChallengeGameActivity" android:parentActivityName="com.chess.home.HomeActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value="com.chess.home.HomeActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140012" android:label="@0x7f131a86" android:name="com.chess.practice.PracticeSectionActivity" android:windowSoftInputMode="0x00000020" android:parentActivityName="com.chess.home.HomeActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value="com.chess.home.HomeActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140012" android:label="@0x7f131a86" android:name="com.chess.practice.play.PracticePlayGameActivity" android:parentActivityName="com.chess.home.HomeActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value="com.chess.home.HomeActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140018" android:label="@0x7f131aa4" android:name="com.chess.features.vision.VisionActivity" android:parentActivityName="com.chess.home.HomeActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value="com.chess.home.HomeActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140018" android:label="@0x7f131a96" android:name="com.chess.solo.SoloChessSetupActivity" android:parentActivityName="com.chess.home.HomeActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value="com.chess.home.HomeActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140018" android:label="@0x7f131a96" android:name="com.chess.solo.practice.SoloChessPracticeActivity" android:parentActivityName="com.chess.solo.SoloChessSetupActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value="com.chess.solo.SoloChessSetupActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140018" android:label="@0x7f131a96" android:name="com.chess.solo.challenge.SoloChessChallengeActivity" android:parentActivityName="com.chess.solo.SoloChessSetupActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value="com.chess.solo.SoloChessSetupActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140012" android:label="PassAndPlayActivity" android:name="com.chess.passandplay.PassAndPlayActivity" android:windowSoftInputMode="0x00000030" android:parentActivityName="com.chess.home.HomeActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value="com.chess.home.HomeActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140018" android:label="@0x7f131a60" android:name="com.chess.features.connect.friends.FriendsActivity" android:parentActivityName="com.chess.home.HomeActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value="com.chess.home.HomeActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140012" android:label="@0x7f131a58" android:name="com.chess.features.connect.friends.facebook.ui.FacebookFriendsActivity" android:parentActivityName="com.chess.home.HomeActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value="com.chess.home.HomeActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140012" android:label="@0x7f131a8f" android:name="com.chess.features.connect.friends.contacts.ui.SearchContactsActivity" android:parentActivityName="com.chess.home.HomeActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value="com.chess.home.HomeActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140018" android:label="@0x7f131a84" android:name="com.chess.features.connect.friends.play.PlayFriendActivity" android:parentActivityName="com.chess.features.connect.friends.FriendsActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value=".features.connect.friends.FriendsActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140018" android:label="@0x7f131a76" android:name="com.chess.features.messages.MessagesActivity" android:parentActivityName="com.chess.home.HomeActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value="com.chess.home.HomeActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140012" android:label="@0x7f131a75" android:name="com.chess.features.messages.thread.MessageThreadActivity" android:parentActivityName="com.chess.features.messages.MessagesActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value=".features.messages.MessagesActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140012" android:label="@0x7f131a47" android:name="com.chess.features.messages.compose.ComposeMessageActivity" android:parentActivityName="com.chess.features.messages.MessagesActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value=".features.messages.MessagesActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140012" android:label="@0x7f131a3b" android:name="com.chess.features.articles.ArticlesActivity" android:parentActivityName="com.chess.home.HomeActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value="com.chess.home.HomeActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140012" android:name="com.chess.features.articles.item.ArticleCommentsActivity" android:parentActivityName="com.chess.features.articles.ArticlesActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value=".features.articles.ArticlesActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140012" android:name="com.chess.features.articles.comment.ArticlesCommentEditActivity" android:parentActivityName="com.chess.features.articles.item.ArticleCommentsActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value=".features.articles.item.ArticleCommentsActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140012" android:label="@0x7f131aa2" android:name="com.chess.features.more.videos.VideosActivity" android:parentActivityName="com.chess.home.HomeActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value=".features.more.videos.VideosActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140012" android:label="@0x7f131a9f" android:name="com.chess.features.more.videos.details.VideoDetailsActivity" android:parentActivityName="com.chess.features.more.videos.VideosActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value=".features.more.videos.VideosActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140012" android:label="@0x7f131a62" android:name="com.chess.features.more.videos.details.FullScreenVideoActivity" android:parentActivityName="com.chess.features.more.videos.details.VideoDetailsActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value=".features.more.videos.details.VideoDetailsActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140012" android:name="com.chess.features.more.videos.comment.VideosCommentEditActivity" android:parentActivityName="com.chess.features.more.videos.details.VideoDetailsActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value=".features.more.videos.details.VideoDetailsActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140012" android:label="@0x7f131a92" android:name="com.chess.features.settings.SettingsActivity" android:parentActivityName="com.chess.home.HomeActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value="com.chess.home.HomeActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140013" android:name="com.chess.features.settings.account.AccountSettingsActivity" android:windowSoftInputMode="0x00000003" android:parentActivityName="com.chess.features.settings.SettingsActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value=".features.settings.SettingsActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140013" android:name="com.chess.features.settings.deletion.AccountDeletionActivity" android:exported="false" android:parentActivityName="com.chess.features.settings.account.AccountSettingsActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value=".features.settings.account.AccountSettingsActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140018" android:label="@0x7f131a57" android:name="com.chess.features.explorer.GameExplorerActivity" android:parentActivityName="com.chess.home.HomeActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value="com.chess.home.HomeActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140018" android:name="com.chess.features.more.themes.settings.ThemeSettingsActivity">
+    </activity>
+    <activity android:theme="@0x7f140012" android:label="@0x7f131a9b" android:name="com.chess.features.more.tournaments.TournamentsActivity" android:parentActivityName="com.chess.home.HomeActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value="com.chess.home.HomeActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140012" android:label="@0x7f131a51" android:name="com.chess.diagrams.game.DiagramGameActivity">
+    </activity>
+    <activity android:theme="@0x7f140018" android:label="@0x7f131a52" android:name="com.chess.diagrams.puzzle.DiagramPuzzleActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value=".features.news.NewsActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140012" android:label="@0x7f131aa6" android:name="com.chess.features.more.watch.WatchActivity" android:parentActivityName="com.chess.home.HomeActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value="com.chess.home.HomeActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140012" android:label="@0x7f131a91" android:name="com.chess.features.analysis.selfengineless.AnalysisSelfEnginelessActivity">
+    </activity>
+    <activity android:theme="@0x7f140018" android:name="com.chess.features.activityfeed.createpost.CreatePostActivity" android:windowSoftInputMode="0x00000010">
+    </activity>
+    <activity android:theme="@0x7f140018" android:name="com.chess.features.activityfeed.details.ActivityFeedItemDetailsActivity" android:windowSoftInputMode="0x00000010">
+    </activity>
+    <activity android:theme="@0x7f140018" android:label="@0x7f131a98" android:name="com.chess.features.analysis.standalone.menu.StandaloneAnalysisMenuActivity" android:windowSoftInputMode="0x00000020">
+    </activity>
+    <activity android:theme="@0x7f140012" android:label="@0x7f130973" android:name="com.chess.features.reactnativeapps.CoursesReactNativeActivity" android:screenOrientation="1">
+    </activity>
+    <activity android:theme="@0x7f140012" android:label="@0x7f1306d7" android:name="com.chess.features.reactnativeapps.ClubsReactNativeActivity" android:screenOrientation="1">
+    </activity>
+    <activity android:theme="@0x7f140012" android:label="@0x7f130aa8" android:name="com.chess.features.reactnativeapps.EventsReactNativeActivity" android:screenOrientation="1">
+    </activity>
+    <activity android:theme="@0x7f140012" android:label="@0x7f1314f0" android:name="com.chess.features.reactnativeapps.OpeningsReactNativeActivity" android:screenOrientation="1">
+    </activity>
+    <activity android:theme="@0x7f140012" android:label="@0x7f130ba9" android:name="com.chess.features.reactnativeapps.FamilyReactNativeActivity" android:configChanges="0x00000fb0">
+    </activity>
+    <activity android:theme="@0x7f140012" android:label="@0x7f131dcd" android:name="com.chess.features.reactnativeapps.YearInChessReactNativeActivity" android:screenOrientation="1">
+    </activity>
+    <activity android:theme="@0x7f140012" android:label="@0x7f131a97" android:name="com.chess.features.analysis.standalone.StandaloneAnalysisActivity">
+    </activity>
+    <activity android:theme="@0x7f140018" android:label="@0x7f131a97" android:name="com.chess.features.analysis.standalonev2.StandaloneAnalysisActivityV2" android:windowSoftInputMode="0x00000010">
+    </activity>
+    <activity android:theme="@0x7f140012" android:label="@0x7f131a72" android:name="com.chess.features.more.tournaments.live.home.LiveTournamentHomeActivity" android:windowSoftInputMode="0x00000010" android:parentActivityName="com.chess.home.HomeActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value=".home.HomeActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140012" android:label="@0x7f131aa5" android:name="com.chess.realchess.ui.wait.WaitGameActivity">
+    </activity>
+    <activity android:theme="@0x7f140012" android:label="@0x7f131aa5" android:name="com.chess.realchess.ui.wait.LiveGameSeekV6Activity">
+    </activity>
+    <activity android:theme="@0x7f140018" android:name="com.chess.features.gameplayv6.LiveGameV6Activity">
+    </activity>
+    <activity android:theme="@0x7f140012" android:label="@0x7f131a4e" android:name="com.chess.waitgame.daily.DailyGameSeekActivity">
+    </activity>
+    <activity android:theme="@0x7f140012" android:label="@0x7f131a7d" android:name="com.chess.notes.NotesActivity">
+    </activity>
+    <activity android:theme="@0x7f140019" android:label="@0x7f131a9a" android:name="com.chess.features.streak.StreakCelebratoryDialogActivity" android:exported="false">
+    </activity>
+    <activity android:theme="@0x7f140018" android:label="@0x7f131a9a" android:name="com.chess.features.streak.StreakActivity" android:parentActivityName="com.chess.home.HomeActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value="com.chess.home.HomeActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140018" android:label="@0x7f131a74" android:name="com.chess.features.membership.MembershipActivity" android:parentActivityName="com.chess.home.HomeActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value="com.chess.home.HomeActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140012" android:label="@0x7f131a6e" android:name="com.chess.lessons.LessonsActivity">
+    </activity>
+    <activity android:theme="@0x7f140018" android:label="@0x7f131a78" android:name="com.chess.features.ads.interstitials.internal.nativ.NativeInterstitialActivity">
+    </activity>
+    <activity android:theme="@0x7f140018" android:label="@0x7f131a6a" android:name="com.chess.features.ads.interstitials.internal.introductory.IntroductoryInterstitialActivity">
+    </activity>
+    <activity android:theme="@0x7f140018" android:label="@0x7f131aa0" android:name="com.chess.features.ads.interstitials.internal.video.gopremium.VideoInterstitialGoPremiumActivity">
+    </activity>
+    <activity android:theme="@0x7f140018" android:label="@0x7f131aa1" android:name="com.chess.features.ads.interstitials.internal.video.noads.VideoInterstitialNoAdsActivity">
+    </activity>
+    <activity android:theme="@0x7f140018" android:label="@0x7f131a69" android:name="com.chess.features.ads.interstitials.internal.thirdblade.noads.InterstitialThirdBladeNoAdsActivity">
+    </activity>
+    <meta-data android:name="com.google.android.gms.version" android:value="@0x7f0c0014">
+    </meta-data>
+    <service android:name="com.chess.live.service.LiveChessService" android:exported="false">
+    </service>
+    <receiver android:name="com.chess.live.service.TournamentReminderReceiver" android:exported="false">
+    </receiver>
+    <receiver android:name="com.chess.features.more.tournaments.live.ArenaTimeWarningReceiver" android:exported="false">
+    </receiver>
+    <service android:name="com.chess.notifications.service.FcmListenerService" android:exported="false">
+      <intent-filter>
+        <action android:name="com.google.firebase.MESSAGING_EVENT">
+        </action>
+      </intent-filter>
+    </service>
+    <meta-data android:name="com.google.firebase.messaging.default_notification_icon" android:resource="@0x7f08118b">
+    </meta-data>
+    <meta-data android:name="com.google.firebase.messaging.default_notification_color" android:resource="@0x7f06011e">
+    </meta-data>
+    <meta-data android:name="com.bugsnag.android.API_KEY" android:value="373a9e95dfd3f4b1af7077cbd0c8acb7">
+    </meta-data>
+    <meta-data android:name="com.google.mlkit.vision.DEPENDENCIES" android:value="barcode_ui">
+    </meta-data>
+    <service android:name="com.chess.notifications.service.FirebaseInstanceIdListenerService" android:exported="false">
+      <intent-filter>
+        <action android:name="com.google.firebase.INSTANCE_ID_EVENT">
+        </action>
+      </intent-filter>
+    </service>
+    <provider android:name="androidx.core.content.FileProvider" android:exported="false" android:authorities="com.chess" android:grantUriPermissions="true">
+      <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@0x7f170006">
+      </meta-data>
+    </provider>
+    <provider android:name="androidx.startup.InitializationProvider" android:exported="false" android:authorities="com.chess.androidx-startup">
+      <meta-data android:name="com.confiant.android.sdk.ConfiantInitializer" android:value="androidx.startup">
+      </meta-data>
+      <meta-data android:name="androidx.profileinstaller.ProfileInstallerInitializer" android:value="androidx.startup">
+      </meta-data>
+      <meta-data android:name="androidx.emoji2.text.EmojiCompatInitializer" android:value="androidx.startup">
+      </meta-data>
+      <meta-data android:name="androidx.lifecycle.ProcessLifecycleInitializer" android:value="androidx.startup">
+      </meta-data>
+    </provider>
+    <service android:name="androidx.appcompat.app.AppLocalesMetadataHolderService" android:enabled="false" android:exported="false">
+      <meta-data android:name="autoStoreLocales" android:value="true">
+      </meta-data>
+    </service>
+    <meta-data android:name="firebase_crashlytics_collection_enabled" android:value="false">
+    </meta-data>
+    <activity android:theme="@0x7f140018" android:label="@0x7f131a9d" android:name="com.chess.profile.UserProfileActivity">
+    </activity>
+    <activity android:theme="@0x7f140012" android:label="@0x7f131a48" android:name="com.chess.conditionalmoves.ConditionalMovesActivity" android:exported="false">
+    </activity>
+    <activity android:theme="@0x7f140012" android:label="@0x7f131a4a" android:name="com.chess.features.connectedboards.ConnectedBoardGameActivity">
+    </activity>
+    <activity android:theme="@0x7f140012" android:label="@0x7f131a4b" android:name="com.chess.features.connectedboards.ConnectedBoardPreparationActivity">
+    </activity>
+    <activity android:theme="@0x7f140012" android:label="@0x7f131a9c" android:name="com.chess.features.connect.friends.userfriends.UserFriendsActivity">
+    </activity>
+    <activity android:theme="@0x7f140018" android:name="com.chess.features.connect.friends.contacts.ui.SyncContactsActivity">
+    </activity>
+    <activity android:theme="@0x7f140018" android:name="com.chess.features.guidedcoachgame.GuidedCoachGameActivity" android:exported="false" android:screenOrientation="1">
+    </activity>
+    <activity android:theme="@0x7f140012" android:label="@0x7f131a5d" android:name="com.chess.features.settings.flair.FlairSelectionActivity">
+    </activity>
+    <activity android:theme="@0x7f140012" android:label="@0x7f131a55" android:name="com.chess.features.settings.profile.EditProfileActivity">
+    </activity>
+    <activity android:theme="@0x7f140018" android:label="@0x7f131a6b" android:name="com.chess.features.settings.language.LanguageSettingsActivity">
+    </activity>
+    <activity android:theme="@0x7f140012" android:label="@0x7f131a40" android:name="com.chess.features.settings.password.ChangePasswordActivity">
+    </activity>
+    <activity android:theme="@0x7f140018" android:label="@0x7f131a41" android:name="com.chess.features.settings.changeusername.ChangeUsernameActivity" android:windowSoftInputMode="0x00000010">
+    </activity>
+    <activity android:theme="@0x7f140018" android:label="@0x7f131a83" android:name="com.chess.features.settings.phone.PhoneNumberSettingsActivity" android:windowSoftInputMode="0x00000010">
+    </activity>
+    <activity android:theme="@0x7f140018" android:label="@0x7f131a45" android:name="com.chess.features.settings.coach.CoachSettingsActivity" android:windowSoftInputMode="0x00000010">
+    </activity>
+    <activity android:theme="@0x7f140018" android:label="@0x7f131a9e" android:name="com.chess.features.settings.v6home.V6HomeSettingsActivity" android:windowSoftInputMode="0x00000010">
+    </activity>
+    <activity android:theme="@0x7f140018" android:label="@0x7f131a45" android:name="com.chess.features.settings.coach.SelectCoachActivity" android:windowSoftInputMode="0x00000010">
+    </activity>
+    <activity android:theme="@0x7f140018" android:label="@0x7f131a95" android:name="com.chess.features.settings.social.SocialSettingsActivity" android:windowSoftInputMode="0x00000010">
+    </activity>
+    <activity android:theme="@0x7f140018" android:label="@0x7f130aec" android:name="com.chess.features.settings.extrasecurity.ExtraSecurityActivity" android:windowSoftInputMode="0x00000010">
+    </activity>
+    <activity android:theme="@0x7f140018" android:label="@0x7f130819" android:name="com.chess.features.settings.connectedaccounts.ConnectedAccountsActivity" android:exported="true" android:launchMode="2">
+      <intent-filter android:autoVerify="true">
+        <action android:name="android.intent.action.VIEW">
+        </action>
+        <category android:name="android.intent.category.DEFAULT">
+        </category>
+        <category android:name="android.intent.category.BROWSABLE">
+        </category>
+        <data android:scheme="https">
+        </data>
+        <data android:host="www.chess.com">
+        </data>
+        <data android:path="/settings/linkedin/connect/mobile-redirect">
+        </data>
+      </intent-filter>
+    </activity>
+    <activity android:theme="@0x7f140018" android:name="com.chess.features.settings.play.PlaySettingsActivity">
+    </activity>
+    <activity android:theme="@0x7f140012" android:label="@0x7f131a5a" android:name="com.chess.home.more.FeatureWebViewActivity" android:windowSoftInputMode="0x00000010">
+    </activity>
+    <activity android:theme="@0x7f140018" android:label="@0x7f131a82" android:name="com.chess.features.paywall.PaywallActivity" android:parentActivityName="com.chess.home.HomeActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value="com.chess.home.HomeActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140018" android:label="@0x7f131a3f" android:name="com.chess.features.versusbots.groups.BotGameSetupActivity" android:parentActivityName="com.chess.home.HomeActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value="com.chess.home.HomeActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140018" android:label="@0x7f131a44" android:name="com.chess.features.versusbots.coach.CoachGameSetupActivity">
+    </activity>
+    <activity android:theme="@0x7f140018" android:label="@0x7f131a3e" android:name="com.chess.features.versusbots.game.BotGameActivityV2" android:parentActivityName="com.chess.home.HomeActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value="com.chess.home.HomeActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140018" android:label="@0x7f131a3d" android:name="com.chess.features.versusbots.archive.ArchivedBotGameActivityV2">
+    </activity>
+    <activity android:theme="@0x7f140012" android:label="@0x7f131a82" android:name="com.chess.features.paywall.prepaid.PrepaidPlanActivity" android:parentActivityName="com.chess.home.HomeActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value="com.chess.home.HomeActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140018" android:label="@0x7f131a7c" android:name="com.chess.features.paywall.noads.NoAdsPlanActivity" android:parentActivityName="com.chess.home.HomeActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value="com.chess.home.HomeActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140017" android:label="@0x7f131a82" android:name="com.chess.features.paywall.checkout.CheckoutActivity" android:parentActivityName="com.chess.home.HomeActivity">
+      <meta-data android:name="android.support.PARENT_ACTIVITY" android:value="com.chess.home.HomeActivity">
+      </meta-data>
+    </activity>
+    <activity android:theme="@0x7f140018" android:label="@0x7f131a5f" android:name="com.chess.features.freetrialtimeline.FreeTrialTimelineActivity">
+    </activity>
+    <receiver android:name="com.chess.widgets.play.SmallPlayWidgetReceiver" android:enabled="true" android:exported="true">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE">
+        </action>
+      </intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@0x7f170015">
+      </meta-data>
+    </receiver>
+    <receiver android:name="com.chess.widgets.play.LargePlayWidgetReceiver" android:enabled="true" android:exported="true">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE">
+        </action>
+      </intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@0x7f17000b">
+      </meta-data>
+    </receiver>
+    <receiver android:name="com.chess.widgets.streak.SmallStreakWidgetReceiver" android:enabled="true" android:exported="true">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE">
+        </action>
+      </intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@0x7f170016">
+      </meta-data>
+    </receiver>
+    <receiver android:name="com.chess.widgets.streak.LargeStreakWidgetReceiver" android:enabled="true" android:exported="true">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE">
+        </action>
+      </intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@0x7f17000c">
+      </meta-data>
+    </receiver>
+    <receiver android:name="com.chess.widgets.daily.SmallDailyMoveWidgetReceiver" android:enabled="true" android:exported="true">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE">
+        </action>
+      </intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@0x7f170014">
+      </meta-data>
+    </receiver>
+    <receiver android:name="com.chess.widgets.daily.LargeDailyMoveWidgetReceiver" android:enabled="true" android:exported="true">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE">
+        </action>
+      </intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@0x7f17000a">
+      </meta-data>
+    </receiver>
+    <activity android:theme="@0x7f140018" android:label="@0x7f131a64" android:name="com.chess.gamereview.v2.GameReviewActivity" android:exported="false">
+    </activity>
+    <activity android:theme="@0x7f140018" android:label="@0x7f131a4d" android:name="com.chess.features.gamesetup.CustomPositionActivity">
+    </activity>
+    <activity android:theme="@0x7f140018" android:name="com.chess.features.train.TrainGameActivity" android:exported="false">
+    </activity>
+    <activity android:theme="@0x7f140012" android:label="@0x7f131aa7" android:name="com.chess.webview.WebViewActivity">
+    </activity>
+    <activity android:theme="@0x7f140018" android:name="com.chess.features.gamecollections.GameCollectionsActivity" android:exported="false" android:windowSoftInputMode="0x00000010">
+    </activity>
+    <activity android:theme="@0x7f140012" android:name="com.chess.captcha.CaptchaActivity" android:launchMode="3">
+    </activity>
+    <activity android:theme="@0x7f140018" android:name="com.chess.features.weeklyreport.WeeklyReportActivity" android:exported="false">
+    </activity>
+    <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-7780207826179707~8994444741">
+    </meta-data>
+    <activity android:theme="@0x01030010" android:name="com.chess.share.CustomShareSheetActivity" android:exported="false">
+    </activity>
+    <meta-data android:name="Fuss" android:value="3">
+    </meta-data>
+    <receiver android:name="com.chess.utils.android.phonenumbers.SmsCodeBroadcastReceiver" android:permission="com.google.android.gms.auth.api.phone.permission.SEND" android:exported="true">
+      <intent-filter>
+        <action android:name="com.google.android.gms.auth.api.phone.SMS_RETRIEVED">
+        </action>
+      </intent-filter>
+    </receiver>
+    <provider android:name="com.reactnativecommunity.webview.RNCWebViewFileProvider" android:exported="false" android:authorities="com.chess.fileprovider" android:grantUriPermissions="true">
+      <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@0x7f170007">
+      </meta-data>
+    </provider>
+    <service android:name="androidx.credentials.playservices.CredentialProviderMetadataHolder" android:enabled="true" android:exported="false">
+      <meta-data android:name="androidx.credentials.CREDENTIAL_PROVIDER_KEY" android:value="androidx.credentials.playservices.CredentialProviderPlayServicesImpl">
+      </meta-data>
+    </service>
+    <activity android:theme="@0x7f14038a" android:name="androidx.credentials.playservices.HiddenActivity" android:enabled="true" android:exported="false" android:configChanges="0x000005a0" android:fitsSystemWindows="true">
+    </activity>
+    <activity android:theme="@0x7f14038a" android:name="androidx.credentials.playservices.IdentityCredentialApiHiddenActivity" android:enabled="true" android:exported="false" android:configChanges="0x000005a0" android:fitsSystemWindows="true">
+    </activity>
+    <activity android:theme="@0x01030010" android:name="com.google.android.gms.auth.api.signin.internal.SignInHubActivity" android:exported="false" android:excludeFromRecents="true">
+    </activity>
+    <service android:name="com.google.android.gms.auth.api.signin.RevocationBoundService" android:permission="com.google.android.gms.auth.api.signin.permission.REVOCATION_NOTIFICATION" android:exported="true" android:visibleToInstantApps="true">
+    </service>
+    <activity android:name="com.google.mlkit.vision.codescanner.internal.GmsBarcodeScanningDelegateActivity" android:exported="false" android:screenOrientation="1">
+    </activity>
+    <service android:name="com.google.mlkit.common.internal.MlKitComponentDiscoveryService" android:exported="false" android:directBootAware="true">
+      <meta-data android:name="com.google.firebase.components:com.google.mlkit.vision.common.internal.VisionCommonRegistrar" android:value="com.google.firebase.components.ComponentRegistrar">
+      </meta-data>
+      <meta-data android:name="com.google.firebase.components:com.google.mlkit.common.internal.CommonComponentRegistrar" android:value="com.google.firebase.components.ComponentRegistrar">
+      </meta-data>
+    </service>
+    <service android:name="io.intercom.android.sdk.fcm.IntercomFcmMessengerService" android:exported="false">
+      <intent-filter android:priority="-400">
+        <action android:name="com.google.firebase.MESSAGING_EVENT">
+        </action>
+        <action android:name="com.google.firebase.INSTANCE_ID_EVENT">
+        </action>
+      </intent-filter>
+    </service>
+    <activity android:theme="@0x7f1401c6" android:name="io.intercom.android.sdk.lightbox.LightBoxActivity" android:exported="false" android:configChanges="0x00000d80" android:windowSoftInputMode="0x00000011" android:enableOnBackInvokedCallback="true">
+    </activity>
+    <activity android:theme="@0x7f1401cb" android:name="io.intercom.android.sdk.post.IntercomPostActivity" android:exported="false" android:launchMode="2" android:configChanges="0x00000d80" android:windowSoftInputMode="0x00000002" android:enableOnBackInvokedCallback="true">
+    </activity>
+    <activity android:theme="@0x7f1401c8" android:name="io.intercom.android.sdk.activities.IntercomNoteActivity" android:exported="false" android:launchMode="2" android:configChanges="0x00000d80" android:windowSoftInputMode="0x00000011" android:enableOnBackInvokedCallback="true">
+    </activity>
+    <activity android:theme="@0x7f1401c7" android:name="io.intercom.android.sdk.activities.IntercomSheetActivity" android:exported="false" android:launchMode="1" android:configChanges="0x00000d80" android:windowSoftInputMode="0x00000002" android:enableOnBackInvokedCallback="true">
+    </activity>
+    <activity android:theme="@0x7f1401c5" android:name="io.intercom.android.sdk.activities.IntercomCarouselActivity" android:exported="false" android:launchMode="2" android:windowSoftInputMode="0x00000002" android:enableOnBackInvokedCallback="true">
+    </activity>
+    <activity android:theme="@0x7f1401cd" android:name="io.intercom.android.sdk.helpcenter.articles.IntercomArticleActivity" android:exported="false" android:windowSoftInputMode="0x00000010" android:enableOnBackInvokedCallback="true">
+    </activity>
+    <activity android:theme="@0x7f1401c2" android:name="io.intercom.android.sdk.survey.ui.IntercomSurveyActivity" android:exported="false" android:windowSoftInputMode="0x00000010" android:enableOnBackInvokedCallback="true">
+    </activity>
+    <activity android:theme="@0x7f1401c1" android:name="io.intercom.android.sdk.helpcenter.search.IntercomArticleSearchActivity" android:exported="false" android:enableOnBackInvokedCallback="true">
+    </activity>
+    <activity android:theme="@0x7f1401cd" android:name="io.intercom.android.sdk.m5.IntercomRootActivity" android:windowSoftInputMode="0x00000010" android:enableOnBackInvokedCallback="true">
+      <property android:name="android.window.PROPERTY_COMPAT_ALLOW_RESTRICTED_RESIZABILITY" android:value="true">
+      </property>
+    </activity>
+    <activity android:theme="@0x7f1401cd" android:name="io.intercom.android.sdk.m5.bubble.IntercomBubbleActivity" android:exported="false" android:allowEmbedded="true" android:documentLaunchMode="2" android:enableOnBackInvokedCallback="true">
+    </activity>
+    <provider android:name="io.intercom.android.sdk.IntercomInitializeContentProvider" android:exported="false" android:authorities="com.chess.IntercomInitializeContentProvider">
+    </provider>
+    <provider android:name="io.intercom.android.sdk.IntercomFileProvider" android:exported="false" android:authorities="com.chess.IntercomFileProvider" android:grantUriPermissions="true">
+      <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@0x7f170009">
+      </meta-data>
+    </provider>
+    <receiver android:name="com.google.firebase.iid.FirebaseInstanceIdReceiver" android:permission="com.google.android.c2dm.permission.SEND" android:exported="true">
+      <intent-filter>
+        <action android:name="com.google.android.c2dm.intent.RECEIVE">
+        </action>
+      </intent-filter>
+      <meta-data android:name="com.google.android.gms.cloudmessaging.FINISHED_AFTER_HANDLED" android:value="true">
+      </meta-data>
+    </receiver>
+    <service android:name="com.google.firebase.messaging.FirebaseMessagingService" android:exported="false" android:directBootAware="true">
+      <intent-filter android:priority="-500">
+        <action android:name="com.google.firebase.MESSAGING_EVENT">
+        </action>
+      </intent-filter>
+    </service>
+    <service android:name="com.google.firebase.components.ComponentDiscoveryService" android:exported="false" android:directBootAware="true">
+      <meta-data android:name="com.google.firebase.components:com.google.firebase.messaging.FirebaseMessagingKtxRegistrar" android:value="com.google.firebase.components.ComponentRegistrar">
+      </meta-data>
+      <meta-data android:name="com.google.firebase.components:com.google.firebase.messaging.FirebaseMessagingRegistrar" android:value="com.google.firebase.components.ComponentRegistrar">
+      </meta-data>
+      <meta-data android:name="com.google.firebase.components:com.google.firebase.inappmessaging.display.FirebaseInAppMessagingDisplayKtxRegistrar" android:value="com.google.firebase.components.ComponentRegistrar">
+      </meta-data>
+      <meta-data android:name="com.google.firebase.components:com.google.firebase.inappmessaging.display.FirebaseInAppMessagingDisplayRegistrar" android:value="com.google.firebase.components.ComponentRegistrar">
+      </meta-data>
+      <meta-data android:name="com.google.firebase.components:com.google.firebase.perf.ktx.FirebasePerfLegacyRegistrar" android:value="com.google.firebase.components.ComponentRegistrar">
+      </meta-data>
+      <meta-data android:name="com.google.firebase.components:com.google.firebase.perf.FirebasePerfKtxRegistrar" android:value="com.google.firebase.components.ComponentRegistrar">
+      </meta-data>
+      <meta-data android:name="com.google.firebase.components:com.google.firebase.perf.FirebasePerfRegistrar" android:value="com.google.firebase.components.ComponentRegistrar">
+      </meta-data>
+      <meta-data android:name="com.google.firebase.components:com.google.firebase.crashlytics.ndk.CrashlyticsNdkRegistrar" android:value="com.google.firebase.components.ComponentRegistrar">
+      </meta-data>
+      <meta-data android:name="com.google.firebase.components:com.google.firebase.crashlytics.FirebaseCrashlyticsKtxRegistrar" android:value="com.google.firebase.components.ComponentRegistrar">
+      </meta-data>
+      <meta-data android:name="com.google.firebase.components:com.google.firebase.crashlytics.CrashlyticsRegistrar" android:value="com.google.firebase.components.ComponentRegistrar">
+      </meta-data>
+      <meta-data android:name="com.google.firebase.components:com.google.firebase.analytics.connector.internal.AnalyticsConnectorRegistrar" android:value="com.google.firebase.components.ComponentRegistrar">
+      </meta-data>
+      <meta-data android:name="com.google.firebase.components:com.google.firebase.sessions.FirebaseSessionsRegistrar" android:value="com.google.firebase.components.ComponentRegistrar">
+      </meta-data>
+      <meta-data android:name="com.google.firebase.components:com.google.firebase.inappmessaging.FirebaseInAppMessagingKtxRegistrar" android:value="com.google.firebase.components.ComponentRegistrar">
+      </meta-data>
+      <meta-data android:name="com.google.firebase.components:com.google.firebase.inappmessaging.FirebaseInAppMessagingRegistrar" android:value="com.google.firebase.components.ComponentRegistrar">
+      </meta-data>
+      <meta-data android:name="com.google.firebase.components:com.google.firebase.remoteconfig.RemoteConfigRegistrar" android:value="com.google.firebase.components.ComponentRegistrar">
+      </meta-data>
+      <meta-data android:name="com.google.firebase.components:com.google.firebase.installations.FirebaseInstallationsKtxRegistrar" android:value="com.google.firebase.components.ComponentRegistrar">
+      </meta-data>
+      <meta-data android:name="com.google.firebase.components:com.google.firebase.installations.FirebaseInstallationsRegistrar" android:value="com.google.firebase.components.ComponentRegistrar">
+      </meta-data>
+      <meta-data android:name="com.google.firebase.components:com.google.firebase.ktx.FirebaseCommonLegacyRegistrar" android:value="com.google.firebase.components.ComponentRegistrar">
+      </meta-data>
+      <meta-data android:name="com.google.firebase.components:com.google.firebase.abt.component.AbtRegistrar" android:value="com.google.firebase.components.ComponentRegistrar">
+      </meta-data>
+      <meta-data android:name="com.google.firebase.components:com.google.firebase.FirebaseCommonKtxRegistrar" android:value="com.google.firebase.components.ComponentRegistrar">
+      </meta-data>
+      <meta-data android:name="com.google.firebase.components:com.google.firebase.datatransport.TransportRegistrar" android:value="com.google.firebase.components.ComponentRegistrar">
+      </meta-data>
+    </service>
+    <meta-data android:name="com.google.android.play.billingclient.version" android:value="8.1.0">
+    </meta-data>
+    <activity android:theme="@0x01030010" android:name="com.android.billingclient.api.ProxyBillingActivity" android:exported="false" android:configChanges="0x000005b0">
+    </activity>
+    <activity android:theme="@0x01030010" android:name="com.android.billingclient.api.ProxyBillingActivityV2" android:exported="false" android:configChanges="0x000005b0">
+    </activity>
+    <receiver android:name="com.google.android.gms.measurement.AppMeasurementReceiver" android:enabled="true" android:exported="false">
+    </receiver>
+    <service android:name="com.google.android.gms.measurement.AppMeasurementService" android:enabled="true" android:exported="false">
+    </service>
+    <service android:name="com.google.android.gms.measurement.AppMeasurementJobService" android:permission="android.permission.BIND_JOB_SERVICE" android:enabled="true" android:exported="false">
+    </service>
+    <activity android:theme="@0x01030010" android:name="org.prebid.mobile.rendering.views.browser.AdBrowserActivity" android:exported="true" android:launchMode="1" android:configChanges="0x000004a0" android:windowSoftInputMode="0x00000022">
+    </activity>
+    <activity android:theme="@0x01030006" android:name="com.inmobi.ads.rendering.InMobiAdActivity" android:configChanges="0x40000fb4" android:hardwareAccelerated="true">
+    </activity>
+    <activity android:theme="@0x01030010" android:name="com.inmobi.ads.rendering.InMobiInAppBrowserActivity" android:configChanges="0x40000fb4" android:hardwareAccelerated="true">
+    </activity>
+    <activity android:theme="@0x01030010" android:name="com.google.android.gms.common.api.GoogleApiActivity" android:exported="false">
+    </activity>
+    <activity android:theme="@0x01030241" android:name="io.intercom.android.sdk.ui.preview.ui.IntercomPreviewActivity">
+    </activity>
+    <provider android:name="org.jetbrains.compose.resources.AndroidContextProvider" android:enabled="true" android:exported="false" android:authorities="com.chess.resources.AndroidContextProvider">
+    </provider>
+    <activity android:theme="@0x01030055" android:name="androidx.glance.appwidget.action.ActionTrampolineActivity" android:enabled="true" android:exported="false" android:excludeFromRecents="true">
+    </activity>
+    <activity android:theme="@0x7f1404ba" android:name="androidx.glance.appwidget.action.InvisibleActionTrampolineActivity" android:enabled="true" android:exported="false" android:taskAffinity="androidx.glance.appwidget.ListAdapterCallbackTrampoline" android:launchMode="3" android:noHistory="true">
+    </activity>
+    <receiver android:name="androidx.glance.appwidget.action.ActionCallbackBroadcastReceiver" android:enabled="true" android:exported="false">
+    </receiver>
+    <receiver android:name="androidx.glance.appwidget.UnmanagedSessionReceiver" android:enabled="true" android:exported="false">
+    </receiver>
+    <receiver android:name="androidx.glance.appwidget.MyPackageReplacedReceiver" android:enabled="true" android:exported="false">
+      <intent-filter>
+        <action android:name="android.intent.action.MY_PACKAGE_REPLACED">
+        </action>
+      </intent-filter>
+    </receiver>
+    <service android:name="androidx.glance.appwidget.GlanceRemoteViewsService" android:permission="android.permission.BIND_REMOTEVIEWS" android:exported="true">
+    </service>
+    <activity android:theme="@0x0103000f" android:name="com.google.android.gms.ads.AdActivity" android:exported="false" android:configChanges="0x00000fb0" android:enableOnBackInvokedCallback="false">
+    </activity>
+    <provider android:name="com.google.android.gms.ads.MobileAdsInitProvider" android:exported="false" android:authorities="com.chess.mobileadsinitprovider" android:initOrder="100">
+    </provider>
+    <service android:name="com.google.android.gms.ads.AdService" android:enabled="true" android:exported="false">
+    </service>
+    <activity android:name="com.google.android.gms.ads.OutOfContextTestingActivity" android:exported="false" android:configChanges="0x00000fb0">
+    </activity>
+    <activity android:theme="@0x01030010" android:name="com.google.android.gms.ads.NotificationHandlerActivity" android:exported="false" android:taskAffinity="" android:excludeFromRecents="true" android:launchMode="2">
+    </activity>
+    <meta-data android:name="com.google.android.gms.ads.flag.OPTIMIZE_AD_LOADING" android:value="true">
+    </meta-data>
+    <meta-data android:name="com.google.android.gms.ads.flag.OPTIMIZE_INITIALIZATION" android:value="true">
+    </meta-data>
+    <service android:name="androidx.work.impl.background.systemalarm.SystemAlarmService" android:enabled="@0x7f050003" android:exported="false" android:directBootAware="false">
+    </service>
+    <service android:name="androidx.work.impl.background.systemjob.SystemJobService" android:permission="android.permission.BIND_JOB_SERVICE" android:enabled="@0x7f050005" android:exported="true" android:directBootAware="false">
+    </service>
+    <service android:name="androidx.work.impl.foreground.SystemForegroundService" android:enabled="@0x7f050004" android:exported="false" android:directBootAware="false">
+    </service>
+    <receiver android:name="androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver" android:enabled="true" android:exported="false" android:directBootAware="false">
+    </receiver>
+    <receiver android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy" android:enabled="false" android:exported="false" android:directBootAware="false">
+      <intent-filter>
+        <action android:name="android.intent.action.ACTION_POWER_CONNECTED">
+        </action>
+        <action android:name="android.intent.action.ACTION_POWER_DISCONNECTED">
+        </action>
+      </intent-filter>
+    </receiver>
+    <receiver android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy" android:enabled="false" android:exported="false" android:directBootAware="false">
+      <intent-filter>
+        <action android:name="android.intent.action.BATTERY_OKAY">
+        </action>
+        <action android:name="android.intent.action.BATTERY_LOW">
+        </action>
+      </intent-filter>
+    </receiver>
+    <receiver android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy" android:enabled="false" android:exported="false" android:directBootAware="false">
+      <intent-filter>
+        <action android:name="android.intent.action.DEVICE_STORAGE_LOW">
+        </action>
+        <action android:name="android.intent.action.DEVICE_STORAGE_OK">
+        </action>
+      </intent-filter>
+    </receiver>
+    <receiver android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy" android:enabled="false" android:exported="false" android:directBootAware="false">
+      <intent-filter>
+        <action android:name="android.net.conn.CONNECTIVITY_CHANGE">
+        </action>
+      </intent-filter>
+    </receiver>
+    <receiver android:name="androidx.work.impl.background.systemalarm.RescheduleReceiver" android:enabled="false" android:exported="false" android:directBootAware="false">
+      <intent-filter>
+        <action android:name="android.intent.action.BOOT_COMPLETED">
+        </action>
+        <action android:name="android.intent.action.TIME_SET">
+        </action>
+        <action android:name="android.intent.action.TIMEZONE_CHANGED">
+        </action>
+      </intent-filter>
+    </receiver>
+    <receiver android:name="androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver" android:enabled="@0x7f050003" android:exported="false" android:directBootAware="false">
+      <intent-filter>
+        <action android:name="androidx.work.impl.background.systemalarm.UpdateProxies">
+        </action>
+      </intent-filter>
+    </receiver>
+    <receiver android:name="androidx.work.impl.diagnostics.DiagnosticsReceiver" android:permission="android.permission.DUMP" android:enabled="true" android:exported="true" android:directBootAware="false">
+      <intent-filter>
+        <action android:name="androidx.work.diagnostics.REQUEST_DIAGNOSTICS">
+        </action>
+      </intent-filter>
+    </receiver>
+    <activity android:name="com.facebook.CustomTabMainActivity">
+    </activity>
+    <provider android:name="com.facebook.internal.FacebookInitProvider" android:exported="false" android:authorities="com.chess.FacebookInitProvider">
+    </provider>
+    <receiver android:name="com.facebook.CurrentAccessTokenExpirationBroadcastReceiver" android:exported="false">
+      <intent-filter>
+        <action android:name="com.facebook.sdk.ACTION_CURRENT_ACCESS_TOKEN_CHANGED">
+        </action>
+      </intent-filter>
+    </receiver>
+    <receiver android:name="com.facebook.AuthenticationTokenManager$CurrentAuthenticationTokenChangedBroadcastReceiver" android:exported="false">
+      <intent-filter>
+        <action android:name="com.facebook.sdk.ACTION_CURRENT_AUTHENTICATION_TOKEN_CHANGED">
+        </action>
+      </intent-filter>
+    </receiver>
+    <service android:name="androidx.room.MultiInstanceInvalidationService" android:exported="false" android:directBootAware="true">
+    </service>
+    <activity android:theme="@0x01030007" android:name="com.vungle.ads.internal.ui.VungleActivity" android:launchMode="1" android:configChanges="0x00000fa0" android:hardwareAccelerated="true">
+    </activity>
+    <provider android:name="com.vungle.ads.VungleProvider" android:exported="false" android:authorities="com.chess.vungle-provider" android:initOrder="102">
+    </provider>
+    <uses-library android:name="com.amazon.privacypass" android:required="false">
+    </uses-library>
+    <uses-library android:name="android.ext.adservices" android:required="false">
+    </uses-library>
+    <service android:name="com.google.firebase.sessions.SessionLifecycleService" android:enabled="true" android:exported="false">
+    </service>
+    <provider android:name="com.google.firebase.provider.FirebaseInitProvider" android:exported="false" android:authorities="com.chess.firebaseinitprovider" android:initOrder="100" android:directBootAware="true">
+    </provider>
+    <receiver android:name="androidx.profileinstaller.ProfileInstallReceiver" android:permission="android.permission.DUMP" android:enabled="true" android:exported="true" android:directBootAware="false">
+      <intent-filter>
+        <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE">
+        </action>
+      </intent-filter>
+      <intent-filter>
+        <action android:name="androidx.profileinstaller.action.SKIP_FILE">
+        </action>
+      </intent-filter>
+      <intent-filter>
+        <action android:name="androidx.profileinstaller.action.SAVE_PROFILE">
+        </action>
+      </intent-filter>
+      <intent-filter>
+        <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION">
+        </action>
+      </intent-filter>
+    </receiver>
+    <uses-library android:name="androidx.window.extensions" android:required="false">
+    </uses-library>
+    <uses-library android:name="androidx.window.sidecar" android:required="false">
+    </uses-library>
+    <service android:name="androidx.core.widget.RemoteViewsCompatService" android:permission="android.permission.BIND_REMOTEVIEWS">
+    </service>
+    <provider android:name="leakcanary.internal.PlumberInstaller" android:enabled="@0x7f05000a" android:exported="false" android:authorities="com.chess.plumber-installer">
+    </provider>
+    <provider android:name="com.squareup.picasso.PicassoProvider" android:exported="false" android:authorities="com.chess.com.squareup.picasso">
+    </provider>
+    <service android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery" android:exported="false">
+      <meta-data android:name="backend:com.google.android.datatransport.cct.CctBackendFactory" android:value="cct">
+      </meta-data>
+    </service>
+    <service android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="false">
+    </service>
+    <receiver android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver" android:exported="false">
+    </receiver>
+    <activity android:theme="@0x01030010" android:name="com.jakewharton.processphoenix.PhoenixActivity" android:exported="false" android:process=":phoenix">
+    </activity>
+    <service android:name="com.jakewharton.processphoenix.PhoenixService" android:exported="false" android:process=":phoenix">
+    </service>
+    <activity android:theme="@0x7f1403d9" android:name="com.google.android.play.core.common.PlayCoreDialogWrapperActivity" android:exported="false" android:stateNotNeeded="true">
+    </activity>
+    <meta-data android:name="com.facebook.soloader.enabled" android:value="false">
+    </meta-data>
+    <activity android:theme="@0x7f1401f5" android:name="com.amazon.aps.ads.activity.ApsInterstitialActivity" android:exported="true" android:configChanges="0x00000480">
+    </activity>
+    <activity android:name="com.amazon.device.ads.DTBInterstitialActivity" android:exported="true" android:configChanges="0x00000480">
+    </activity>
+    <meta-data android:name="com.android.vending.splits.required" android:value="true">
+    </meta-data>
+    <meta-data android:name="com.android.stamp.source" android:value="https://play.google.com/store">
+    </meta-data>
+    <meta-data android:name="com.android.stamp.type" android:value="STAMP_TYPE_DISTRIBUTION_APK">
+    </meta-data>
+    <meta-data android:name="com.android.vending.splits" android:resource="@0x7f170017">
+    </meta-data>
+    <meta-data android:name="com.android.vending.derived.apk.id" android:value="3">
+    </meta-data>
+  </application>
+</manifest>
