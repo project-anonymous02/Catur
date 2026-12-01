@@ -15,11 +15,11 @@ if len(board) != 1 or len(activity) != 1:
 
 def patch_method(path, signature, transform):
     source = path.read_text()
-    matches = list(re.finditer(r'(?m)^\.method[^\n]*' + re.escape(signature) + r'[^\n]*\n', source))
+    matches = list(re.finditer(r'(?m)^\\.method[^\\n]*' + re.escape(signature) + r'[^\\n]*\\n', source))
     if len(matches) != 1:
         raise SystemExit(f'{path}: expected one method {signature}, found {len(matches)}')
     start = matches[0].start()
-    end = source.find('\n.end method', matches[0].end())
+    end = source.find('\\n.end method', matches[0].end())
     if end < 0:
         raise SystemExit(f'{path}: method terminator not found')
     method = source[start:end]
@@ -30,7 +30,7 @@ def patch_method(path, signature, transform):
 
 
 def board_patch(method):
-    if 'ChessComInjectedPanel;->capture' in method:
+    if 'ChessComPositionBridge;->onPositionUpdated' in method:
         raise SystemExit('board hook already present')
     anchor = 'iput-object v1, v0, Lcom/chess/chessboard/view/ChessBoardView;->q:Lcom/chess/chessboard/vm/movesinput/y;'
     if method.count(anchor) != 1:
@@ -47,7 +47,7 @@ def board_patch(method):
     invoke-interface {v0}, Lcom/chess/chessboard/variants/e;->o()Ljava/lang/String;
     move-result-object v1
     move-object/from16 v0, p0
-    invoke-static {v0, v1}, Lcom/catur/injected/ChessComInjectedPanel;->capture(Landroid/view/View;Ljava/lang/String;)V
+    invoke-static {v0, v1}, Lcom/catur/injected/ChessComPositionBridge;->onPositionUpdated(Landroid/view/View;Ljava/lang/String;)V
     move-object/from16 v0, v20
     move-object/from16 v1, v21'''
     return method.replace(anchor, anchor + code, 1)
@@ -60,7 +60,7 @@ def insert_after_registers(method, code):
     if index is None:
         raise SystemExit('method register declaration missing')
     lines[index + 1:index + 1] = code.splitlines()
-    return '\n'.join(lines)
+    return '\\n'.join(lines)
 
 
 patch_method(board[0], 'setPosition(Lcom/chess/chessboard/vm/movesinput/y;)V', board_patch)

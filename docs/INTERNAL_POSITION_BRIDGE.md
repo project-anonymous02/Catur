@@ -15,6 +15,14 @@ Static inspection of all eight DEX files found:
 
 Candidate hook: after `ChessBoardView.setPosition(y)` has updated the state, read `y.a`; if it is a standard `StandardPosition`, call `o()` and forward the resulting FEN. This is a static bytecode finding, not runtime proof.
 
+## Source organization
+
+- `integration/injected/.../ChessComPositionBridge.java` owns the read-only boundary: receive the board view and FEN, resolve its host Activity, validate the FEN structure, and forward the snapshot.
+- `integration/injected/.../ChessComInjectedPanel.java` owns panel lifecycle and presentation; it no longer resolves the Activity or parses the FEN at the DEX entry point.
+- `scripts/patch_chesscom_dex.py` calls `ChessComPositionBridge.onPositionUpdated(View, String)` immediately after Chess.com stores the new position.
+
+This separates Chess.com-specific acquisition from the panel UI. It does not prove compatibility with other Chess.com versions, and it does not establish runtime correctness. The Java bridge is read-only; it does not modify Chess.com's position model.
+
 Do not run engine assistance during active human-vs-human online games. Analysis should be gated to permitted practice/training/bot contexts or completed games.
 
 The supplied Drive artifact is a base APK with split requirements; the ABI and density split APKs were not included. No modified APK has been built, signed, installed, or runtime-tested.

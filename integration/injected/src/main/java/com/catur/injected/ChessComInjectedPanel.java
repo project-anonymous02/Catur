@@ -37,10 +37,10 @@ public final class ChessComInjectedPanel {
     private static final Map<Activity, Panel> PANELS = new WeakHashMap<>();
     private ChessComInjectedPanel() {}
 
-    public static void capture(View board, String fen) {
-        if (board == null || fen == null || !validFen(fen)) return;
-        Activity activity = activity(board.getContext());
-        if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
+    /** Entry point used by the read-only position bridge after a board update. */
+    static void onPositionCaptured(Activity activity, View board, String fen) {
+        if (activity == null || board == null || fen == null
+                || activity.isFinishing() || activity.isDestroyed()) return;
         activity.runOnUiThread(() -> panel(activity).position(board, fen));
     }
 
@@ -87,32 +87,6 @@ public final class ChessComInjectedPanel {
         }
     }
 
-    private static Activity activity(Context c) {
-        while (c instanceof android.content.ContextWrapper) {
-            if (c instanceof Activity) return (Activity)c;
-            c = ((android.content.ContextWrapper)c).getBaseContext();
-        }
-        return c instanceof Activity ? (Activity)c : null;
-    }
-
-    private static boolean validFen(String fen) {
-        String[] f = fen.trim().split("\\s+");
-        if (f.length != 6 || f[0].split("/", -1).length != 8) return false;
-        int wk = 0, bk = 0;
-        for (String rank : f[0].split("/")) {
-            int n = 0;
-            for (int i=0;i<rank.length();i++) {
-                char c=rank.charAt(i);
-                if (c>='1' && c<='8') n += c-'0';
-                else if ("prnbqkPRNBQK".indexOf(c)>=0) { n++; if(c=='K')wk++; if(c=='k')bk++; }
-                else return false;
-            }
-            if(n!=8)return false;
-        }
-        return wk==1 && bk==1 && (f[1].equals("w")||f[1].equals("b"))
-                && (f[2].matches("-|K?Q?k?q?") ) && (f[3].equals("-")||f[3].matches("[a-h][36]"));
-    }
-
     private static final class Panel {
         final Activity a; final FrameLayout decor; final LinearLayout root, body, header;
         final TextView status, fenView, eval, best, pv, tabLabel, report, openingView;
@@ -131,7 +105,7 @@ public final class ChessComInjectedPanel {
             LinearLayout metrics=new LinearLayout(a); metrics.setGravity(Gravity.CENTER_VERTICAL); eval=label("--",ACCENT,27,true); best=label("BEST MOVE  --",TEXT,12,true); metrics.addView(eval,new LinearLayout.LayoutParams(0,-2,1)); metrics.addView(best,new LinearLayout.LayoutParams(0,-2,1.6f)); body.addView(metrics,top(12));
             pv=label("PV   Engine not started",TEXT,11,false); body.addView(pv,top(8));
             openingView=label("OPENING  Waiting for game history",MUTED,10,true); body.addView(openingView,top(9));
-            report=label("GAME REVIEW\nFinish a game to build the move-by-move analysis.",TEXT,11,false); report.setMaxLines(80); report.setPadding(dp(10),dp(9),dp(10),dp(9)); report.setBackground(bg(SURFACE,10)); body.addView(report,top(9));
+            report=label("GAME REVIEW\\nFinish a game to build the move-by-move analysis.",TEXT,11,false); report.setMaxLines(80); report.setPadding(dp(10),dp(9),dp(10),dp(9)); report.setBackground(bg(SURFACE,10)); body.addView(report,top(9));
             graph=new EvaluationGraphView(a); body.addView(graph,new LinearLayout.LayoutParams(-1,dp(76)));
             TextView reviewNote=label("Engine estimates · centipawn-loss thresholds · not official Chess.com grades",MUTED,9,false); body.addView(reviewNote,top(5));
             TextView d=label("ANALYSIS DEPTH",MUTED,10,true); body.addView(d,top(12)); SeekBar depthBar=new SeekBar(a); depthBar.setMax(25); depthBar.setProgress(12); depthBar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener(){public void onProgressChanged(SeekBar s,int v,boolean u){depth=Math.max(4,v+2);}public void onStartTrackingTouch(SeekBar s){}public void onStopTrackingTouch(SeekBar s){}}); body.addView(depthBar);
@@ -159,7 +133,7 @@ public final class ChessComInjectedPanel {
                         status.setText("Engine profile set to "+profile+". Applies to post-game analysis only in this build.");dialog.dismiss();
                     }).setNegativeButton("Cancel",null).show();
         }
-        void startAnalysis(){if(positions.isEmpty()&&!fen.isEmpty())positions.add(fen);if(positions.isEmpty()){status.setText("No positions recorded for this game");return;}evaluations.clear();bestMoves.clear();analysisIndex=0;batchRunning=true;ready=false;report.setText("GAME REVIEW\nPreparing "+positions.size()+" positions…");status.setText("Starting move-by-move Stockfish review…");if(uciSeen){engine.send("stop");engine.send("setoption name Threads value 1");engine.send("setoption name Hash value 32");engine.send("setoption name Skill Level value "+skillLevel);engine.send("setoption name MultiPV value 1");engine.send("isready");} }
+        void startAnalysis(){if(positions.isEmpty()&&!fen.isEmpty())positions.add(fen);if(positions.isEmpty()){status.setText("No positions recorded for this game");return;}evaluations.clear();bestMoves.clear();analysisIndex=0;batchRunning=true;ready=false;report.setText("GAME REVIEW\\nPreparing "+positions.size()+" positions…");status.setText("Starting move-by-move Stockfish review…");if(uciSeen){engine.send("stop");engine.send("setoption name Threads value 1");engine.send("setoption name Hash value 32");engine.send("setoption name Skill Level value "+skillLevel);engine.send("setoption name MultiPV value 1");engine.send("isready");} }
         void onUciLine(String line){
             if(line.equals("uciok")){uciSeen=true;engine.send("setoption name Threads value 1");engine.send("setoption name Hash value 32");engine.send("setoption name Skill Level value "+skillLevel);engine.send("setoption name MultiPV value 3");engine.send("isready");return;}
             if(line.equals("readyok")){ready=true;if(autoMoveRequested){status.setText("Stockfish ready · calculating move…");engine.analyze(fen,depth);}else{status.setText("Stockfish 19 Lite ready · analysing completed game");if(batchRunning)analyzeNextPosition();}return;}
@@ -231,10 +205,10 @@ public final class ChessComInjectedPanel {
         void analyzeNextPosition(){if(!batchRunning||analysisIndex>=positions.size())return;currentScoreWhite=0;status.setText("Analysing position "+(analysisIndex+1)+" / "+positions.size());engine.analyze(positions.get(analysisIndex),depth);}
         void renderMoveReport(){
             if(sanMoves.isEmpty()||evaluations.size()!=positions.size()){
-                report.setText("POSITION REVIEW\n"+positions.size()+" captured positions\nMove history unavailable; only recorded positions can be evaluated.");
+                report.setText("POSITION REVIEW\\n"+positions.size()+" captured positions\\nMove history unavailable; only recorded positions can be evaluated.");
                 status.setText("Position review complete · move history unavailable"); return;
             }
-            StringBuilder b=new StringBuilder("MOVE-BY-MOVE REVIEW · ").append(sanMoves.size()).append(" plies\n");
+            StringBuilder b=new StringBuilder("MOVE-BY-MOVE REVIEW · ").append(sanMoves.size()).append(" plies\\n");
             int shown=0;
             for(int i=0;i<sanMoves.size()&&shown<30;i++){
                 int before=evaluations.get(i), after=evaluations.get(i+1);
@@ -243,7 +217,7 @@ public final class ChessComInjectedPanel {
                 String grade=loss<=15?"Best":loss<=50?"Excellent":loss<=100?"Good":loss<=200?"Inaccuracy":loss<=400?"Mistake":"Blunder";
                 String side=white?"White":"Black";
                 String bestMove=i<bestMoves.size()?bestMoves.get(i):"--";
-                b.append((i/2)+1).append(i%2==0?". ":"... ").append(sanMoves.get(i)).append("  ·  ").append(grade).append("  ·  ").append(loss).append(" cp  ·  engine ").append(bestMove).append("\n");
+                b.append((i/2)+1).append(i%2==0?". ":"... ").append(sanMoves.get(i)).append("  ·  ").append(grade).append("  ·  ").append(loss).append(" cp  ·  engine ").append(bestMove).append("\\n");
                 shown++;
             }
             if(sanMoves.size()>shown)b.append("… and ").append(sanMoves.size()-shown).append(" more plies");
@@ -268,7 +242,7 @@ public final class ChessComInjectedPanel {
                 openingView.setText("OPENING  Native PGN unavailable");
                 status.setText("Game finished · "+positions.size()+" board snapshots captured");
             }
-            report.setText("GAME REVIEW\n"+(sanMoves.isEmpty()?"Move history unavailable.":sanMoves.size()+" plies ready for Stockfish evaluation."));
+            report.setText("GAME REVIEW\\n"+(sanMoves.isEmpty()?"Move history unavailable.":sanMoves.size()+" plies ready for Stockfish evaluation."));
             analyse.setText("ANALYZE GAME");
         }
         void detach(){if(engine!=null)engine.close();if(root.getParent() instanceof ViewGroup)((ViewGroup)root.getParent()).removeView(root);}
