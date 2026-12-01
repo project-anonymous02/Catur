@@ -23,10 +23,11 @@ jobs:
       - uses: android-actions/setup-android@v3
         with:
           packages: platforms;android-35 build-tools;35.0.0
-      - name: Install smali tools
+      - name: Install DEX tools
         run: |
-          curl --retry 5 --retry-all-errors --retry-delay 2 -fsSL https://maven-central.storage-download.googleapis.com/maven2/org/smali/baksmali/2.5.2/baksmali-2.5.2.jar -o baksmali.jar
-          curl --retry 5 --retry-all-errors --retry-delay 2 -fsSL https://maven-central.storage-download.googleapis.com/maven2/org/smali/smali/2.5.2/smali-2.5.2.jar -o smali.jar
+          curl --retry 5 --retry-all-errors --retry-delay 2 -fsSL https://github.com/iBotPeaches/Apktool/releases/download/v2.11.1/apktool_2.11.1.jar -o apktool.jar
+          jar tf apktool.jar | grep -q 'org/jf/baksmali/Main.class'
+          jar tf apktool.jar | grep -q 'org/jf/smali/Main.class'
       - name: Download and verify original Chess.com APK
         run: |
           python - <<'PY'
@@ -53,11 +54,11 @@ jobs:
           mkdir -p dex-input
           unzip -p chesscom-original.apk classes3.dex > dex-input/classes3.dex
           unzip -p chesscom-original.apk classes5.dex > dex-input/classes5.dex
-          java -jar baksmali.jar disassemble dex-input/classes3.dex -o smali3
-          java -jar baksmali.jar disassemble dex-input/classes5.dex -o smali5
+          java -cp apktool.jar org.jf.baksmali.Main disassemble dex-input/classes3.dex -o smali3
+          java -cp apktool.jar org.jf.baksmali.Main disassemble dex-input/classes5.dex -o smali5
           python scripts/patch_chesscom_dex.py smali3 smali5
-          java -jar smali.jar assemble smali3 -o classes3.patched.dex
-          java -jar smali.jar assemble smali5 -o classes5.patched.dex
+          java -cp apktool.jar org.jf.smali.Main assemble smali3 -o classes3.patched.dex
+          java -cp apktool.jar org.jf.smali.Main assemble smali5 -o classes5.patched.dex
       - name: Fetch pinned Stockfish 19 Lite WASM and GPL license
         run: |
           mkdir -p integration/injected/src/main/assets/stockfish19lite
