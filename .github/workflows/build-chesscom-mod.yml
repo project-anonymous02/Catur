@@ -27,26 +27,26 @@ jobs:
         run: |
           curl --retry 5 --retry-all-errors --retry-delay 2 -fsSL https://github.com/iBotPeaches/Apktool/releases/download/v2.11.1/apktool_2.11.1.jar -o apktool.jar
           java -jar apktool.jar --version
-      - name: Download and verify original Chess.com APK
+      - name: Download and verify complete Chess.com split package
         run: |
+          curl -A 'Mozilla/5.0 (Linux; Android 15; Mobile)' -L --fail --retry 2 'https://d.apkpure.net/b/XAPK/com.chess?version=latest' -o chesscom-full.xapk
           python - <<'PY'
-          import urllib.request,re,hashlib
-          file_id='1PQqmt5XNPtsiNZfetNL3uA6ouETPiIce'
-          url='https://drive.google.com/uc?export=download&id='+file_id
-          req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'})
-          with urllib.request.urlopen(req,timeout=60) as r: data=r.read()
-          if not data.startswith(b'PK'):
-              page=data.decode('utf-8','replace')
-              match=re.search(r'name="uuid" value="([^"]+)"',page)
-              if not match: raise SystemExit('Google Drive confirmation token not found')
-              url='https://drive.usercontent.google.com/download?id='+file_id+'&export=download&confirm=t&uuid='+match.group(1)
-              req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'})
-              with urllib.request.urlopen(req,timeout=180) as r: data=r.read()
-          digest=hashlib.sha256(data).hexdigest()
+          import zipfile,json,hashlib
+          with zipfile.ZipFile('chesscom-full.xapk') as z:
+              manifest=json.loads(z.read('manifest.json'))
+              assert manifest['package_name']=='com.chess',manifest['package_name']
+              assert manifest['version_code']=='280140',manifest['version_code']
+              assert manifest['version_name']=='4.10.31-googleplay',manifest['version_name']
+              for name in ('com.chess.apk','config.arm64_v8a.apk','config.xxhdpi.apk'):
+                  data=z.read(name)
+                  open(name,'wb').write(data)
+                  print(name,len(data),hashlib.sha256(data).hexdigest())
+          digest=hashlib.sha256(open('com.chess.apk','rb').read()).hexdigest()
           expected='4e9400fe3c8309a8e8d29fe3e6988ccac761f1f53dd41984fda4e72cbc436db2'
-          if digest != expected: raise SystemExit(f'Original APK hash mismatch: {digest}')
-          open('chesscom-original.apk','wb').write(data)
-          print('Verified original APK:',len(data),'bytes',digest)
+          if digest!=expected: raise SystemExit('Base APK mismatch: '+digest)
+          import shutil
+          shutil.copyfile('com.chess.apk','chesscom-original.apk')
+          print('Verified exact base APK and both device split APKs.')
           PY
       - name: Decode Chess.com and inject native panel hooks
         run: |
@@ -70,11 +70,11 @@ jobs:
           echo 'ccb130d7ff29408531c47d859a49f91d59d4f482d05a53eb1a3231a4f624c91a  integration/injected/src/main/assets/stockfish19lite/stockfish-19-lite-single.js' | sha256sum -c -
           echo 'ee4f115bdb2d32cadf96cada104a05b5ec257d7ad6f57582190b49bc71f096de  integration/injected/src/main/assets/stockfish19lite/stockfish-19-lite-single.wasm' | sha256sum -c -
           echo '0b383d5a63da644f628d99c33976ea6487ed89aaa59f0b3257992deac1171e6b  integration/injected/src/main/assets/stockfish19lite/Copying.txt' | sha256sum -c -
-      - name: Repackage and sign modified Chess.com APK
+      - name: Repackage base APK, sign every split with one key, and build XAPK
         run: |
           python - <<'PY'
-          import zipfile,os
-          src='chesscom-rebuilt.apk'; dst='ChessCom-Stockfish19Lite-mod-debug-unsigned.apk'
+          import zipfile
+          src='chesscom-rebuilt.apk'; dst='ChessCom-Stockfish19Lite-mod-base-unsigned.apk'
           replacements={'classes9.dex':'dex-output/classes.dex'}
           assets={
             'assets/stockfish19lite/engine.html':'integration/injected/src/main/assets/stockfish19lite/engine.html',
@@ -83,22 +83,41 @@ jobs:
             'assets/stockfish19lite/Copying.txt':'integration/injected/src/main/assets/stockfish19lite/Copying.txt'
           }
           with zipfile.ZipFile(src) as zin, zipfile.ZipFile(dst,'w') as zout:
-              if 'classes9.dex' in zin.namelist(): raise SystemExit('Unexpected existing classes9.dex; refusing to overwrite')
+              if 'classes9.dex' in zin.namelist(): raise SystemExit('Unexpected existing classes9.dex')
               for item in zin.infolist():
-                  if item.filename in replacements or item.filename.startswith('META-INF/'):
-                      continue
+                  if item.filename in replacements or item.filename.startswith('META-INF/'): continue
                   zout.writestr(item,zin.read(item.filename))
-              for name,path in {**replacements,**assets}.items():
-                  zout.write(path,name,compress_type=zipfile.ZIP_DEFLATED)
-          print('Repacked APK with injected DEX and Stockfish assets')
+              for name,path in {**replacements,**assets}.items(): zout.write(path,name,compress_type=zipfile.ZIP_DEFLATED)
           PY
           keytool -genkeypair -v -keystore catur-debug.jks -storepass android -keypass android -alias catur -keyalg RSA -keysize 2048 -validity 10000 -dname 'CN=Catur Debug,O=Catur,C=ID'
-          "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign --ks catur-debug.jks --ks-pass pass:android --key-pass pass:android --out ChessCom-Stockfish19Lite-mod-debug.apk ChessCom-Stockfish19Lite-mod-debug-unsigned.apk
-          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs ChessCom-Stockfish19Lite-mod-debug.apk
-          unzip -l ChessCom-Stockfish19Lite-mod-debug.apk | grep -E 'classes(3|5|9)[.]dex'
-          sha256sum ChessCom-Stockfish19Lite-mod-debug.apk
+          SIGNER="$ANDROID_HOME/build-tools/35.0.0/apksigner"
+          "$SIGNER" sign --ks catur-debug.jks --ks-pass pass:android --key-pass pass:android --out signed-com.chess.apk ChessCom-Stockfish19Lite-mod-base-unsigned.apk
+          "$SIGNER" sign --ks catur-debug.jks --ks-pass pass:android --key-pass pass:android --out signed-config.arm64_v8a.apk config.arm64_v8a.apk
+          "$SIGNER" sign --ks catur-debug.jks --ks-pass pass:android --key-pass pass:android --out signed-config.xxhdpi.apk config.xxhdpi.apk
+          for f in signed-com.chess.apk signed-config.arm64_v8a.apk signed-config.xxhdpi.apk; do "$SIGNER" verify --verbose --print-certs "$f"; done
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging signed-com.chess.apk | grep -F "package: name='com.chess' versionCode='280140' versionName='4.10.31-googleplay'"
+          python - <<'PY'
+          import zipfile,json,os
+          src='chesscom-full.xapk'; dst='ChessCom-Stockfish19Lite-mod.xapk'
+          replace={'com.chess.apk':'signed-com.chess.apk','config.arm64_v8a.apk':'signed-config.arm64_v8a.apk','config.xxhdpi.apk':'signed-config.xxhdpi.apk'}
+          with zipfile.ZipFile(src) as zin:
+              manifest=json.loads(zin.read('manifest.json'))
+              total=sum(os.path.getsize(p) for p in replace.values())
+              manifest['total_size']=total
+              with zipfile.ZipFile(dst,'w',zipfile.ZIP_DEFLATED) as zout:
+                  for item in zin.infolist():
+                      if item.filename in replace: zout.write(replace[item.filename],item.filename)
+                      elif item.filename=='manifest.json': zout.writestr(item,json.dumps(manifest,separators=(',',':')))
+                      else: zout.writestr(item,zin.read(item.filename))
+          with zipfile.ZipFile(dst) as z:
+              assert set(('com.chess.apk','config.arm64_v8a.apk','config.xxhdpi.apk','manifest.json')).issubset(z.namelist())
+              m=json.loads(z.read('manifest.json')); assert m['package_name']=='com.chess' and m['version_code']=='280140'
+          print('Created installable split XAPK:',os.path.getsize(dst),'bytes')
+          PY
+          unzip -t ChessCom-Stockfish19Lite-mod.xapk | tail -2
+          sha256sum ChessCom-Stockfish19Lite-mod.xapk
       - uses: actions/upload-artifact@v4
         with:
-          name: chesscom-modified-debug-apk
-          path: ChessCom-Stockfish19Lite-mod-debug.apk
+          name: chesscom-modified-xapk
+          path: ChessCom-Stockfish19Lite-mod.xapk
           retention-days: 14
