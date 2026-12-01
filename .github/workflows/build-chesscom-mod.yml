@@ -93,9 +93,9 @@ jobs:
           print('Repacked APK with injected DEX and Stockfish assets')
           PY
           keytool -genkeypair -v -keystore catur-debug.jks -storepass android -keypass android -alias catur -keyalg RSA -keysize 2048 -validity 10000 -dname 'CN=Catur Debug,O=Catur,C=ID'
-          "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign --ks catur-debug.jks --ks-pass pass:android --key-pass pass:android --out ChessCom-Stockfish19Lite-mod-debug.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign --ks catur-debug.jks --ks-pass pass:android --key-pass pass:android --out ChessCom-Stockfish19Lite-mod-debug.apk ChessCom-Stockfish19Lite-mod-debug-unsigned.apk
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs ChessCom-Stockfish19Lite-mod-debug.apk
-          unzip -l ChessCom-Stockfish19Lite-mod-debug.apk | grep -E 'classes(3|5|9)\\.dex'
+          unzip -l ChessCom-Stockfish19Lite-mod-debug.apk | grep -E 'classes(3|5|9)[.]dex'
           sha256sum ChessCom-Stockfish19Lite-mod-debug.apk
       - uses: actions/upload-artifact@v4
         with:
