@@ -25,8 +25,8 @@ jobs:
           packages: platforms;android-35 build-tools;35.0.0
       - name: Install smali tools
         run: |
-          curl -fsSL https://repo.maven.apache.org/maven2/org/smali/baksmali/2.5.2/baksmali-2.5.2.jar -o baksmali.jar
-          curl -fsSL https://repo.maven.apache.org/maven2/org/smali/smali/2.5.2/smali-2.5.2.jar -o smali.jar
+          curl --retry 5 --retry-all-errors --retry-delay 2 -fsSL https://maven-central.storage-download.googleapis.com/maven2/org/smali/baksmali/2.5.2/baksmali-2.5.2.jar -o baksmali.jar
+          curl --retry 5 --retry-all-errors --retry-delay 2 -fsSL https://maven-central.storage-download.googleapis.com/maven2/org/smali/smali/2.5.2/smali-2.5.2.jar -o smali.jar
       - name: Download and verify original Chess.com APK
         run: |
           python - <<'PY'
@@ -58,6 +58,16 @@ jobs:
           python scripts/patch_chesscom_dex.py smali3 smali5
           java -jar smali.jar assemble smali3 -o classes3.patched.dex
           java -jar smali.jar assemble smali5 -o classes5.patched.dex
+      - name: Fetch pinned Stockfish 19 Lite WASM and GPL license
+        run: |
+          mkdir -p integration/injected/src/main/assets/stockfish19lite
+          curl -fsSL https://registry.npmjs.org/stockfish/-/stockfish-19.0.1.tgz -o /tmp/stockfish-19.0.1.tgz
+          tar -xOf /tmp/stockfish-19.0.1.tgz package/bin/stockfish-19-lite-single.js > integration/injected/src/main/assets/stockfish19lite/stockfish-19-lite-single.js
+          tar -xOf /tmp/stockfish-19.0.1.tgz package/bin/stockfish-19-lite-single.wasm > integration/injected/src/main/assets/stockfish19lite/stockfish-19-lite-single.wasm
+          tar -xOf /tmp/stockfish-19.0.1.tgz package/Copying.txt > integration/injected/src/main/assets/stockfish19lite/Copying.txt
+          echo 'ccb130d7ff29408531c47d859a49f91d59d4f482d05a53eb1a3231a4f624c91a  integration/injected/src/main/assets/stockfish19lite/stockfish-19-lite-single.js' | sha256sum -c -
+          echo 'ee4f115bdb2d32cadf96cada104a05b5ec257d7ad6f57582190b49bc71f096de  integration/injected/src/main/assets/stockfish19lite/stockfish-19-lite-single.wasm' | sha256sum -c -
+          echo '0b383d5a63da644f628d99c33976ea6487ed89aaa59f0b3257992deac1171e6b  integration/injected/src/main/assets/stockfish19lite/Copying.txt' | sha256sum -c -
       - name: Compile injected Android UI into multidex
         run: |
           mkdir -p injected-classes dex-output
@@ -70,14 +80,21 @@ jobs:
           import zipfile,os
           src='chesscom-original.apk'; dst='ChessCom-Stockfish19Lite-mod-debug-unsigned.apk'
           replacements={'classes3.dex':'classes3.patched.dex','classes5.dex':'classes5.patched.dex','classes9.dex':'dex-output/classes.dex'}
+          assets={
+            'assets/stockfish19lite/engine.html':'integration/injected/src/main/assets/stockfish19lite/engine.html',
+            'assets/stockfish19lite/stockfish-19-lite-single.js':'integration/injected/src/main/assets/stockfish19lite/stockfish-19-lite-single.js',
+            'assets/stockfish19lite/stockfish-19-lite-single.wasm':'integration/injected/src/main/assets/stockfish19lite/stockfish-19-lite-single.wasm',
+            'assets/stockfish19lite/Copying.txt':'integration/injected/src/main/assets/stockfish19lite/Copying.txt'
+          }
           with zipfile.ZipFile(src) as zin, zipfile.ZipFile(dst,'w') as zout:
+              if 'classes9.dex' in zin.namelist(): raise SystemExit('Unexpected existing classes9.dex; refusing to overwrite')
               for item in zin.infolist():
                   if item.filename in replacements or item.filename.startswith('META-INF/'):
                       continue
                   zout.writestr(item,zin.read(item.filename))
-              for name,path in replacements.items():
+              for name,path in {**replacements,**assets}.items():
                   zout.write(path,name,compress_type=zipfile.ZIP_DEFLATED)
-          print('Repacked APK')
+          print('Repacked APK with injected DEX and Stockfish assets')
           PY
           keytool -genkeypair -v -keystore catur-debug.jks -storepass android -keypass android -alias catur -keyalg RSA -keysize 2048 -validity 10000 -dname 'CN=Catur Debug,O=Catur,C=ID'
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign --ks catur-debug.jks --ks-pass pass:android --key-pass pass:android --out ChessCom-Stockfish19Lite-mod-debug.apk ChessCom-Stockfish19Lite-mod-debug-unsigned.apk
