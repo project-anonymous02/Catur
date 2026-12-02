@@ -17,7 +17,12 @@ def patch_method(path, signature, transform):
     source = path.read_text()
     matches = list(re.finditer(r"(?m)^\.method[^\n]*" + re.escape(signature) + r"[^\n]*\n", source))
     if len(matches) != 1:
-        raise SystemExit(f"{path}: expected one method {signature}, found {len(matches)}")
+        diagnostics = ""
+        if path.name == "ChessBoardView.smali":
+            headers = re.findall(r"(?m)^\.method[^\n]*", source)
+            refs = [line.strip() for line in source.splitlines() if "->q:" in line]
+            diagnostics = "\nMETHOD_HEADERS:\n" + "\n".join(headers) + "\nQ_FIELD_REFERENCES:\n" + "\n".join(refs)
+        raise SystemExit(f"{path}: expected one method {signature}, found {len(matches)}{diagnostics}")
     start = matches[0].start()
     end = source.find("\n.end method", matches[0].end())
     if end < 0:
@@ -64,7 +69,7 @@ def insert_after_registers(method, code):
     return "\n".join(lines)
 
 
-patch_method(board[0], "setPosition(Lcom/chess/chessboard/vm/movesinput/yX;)V", board_patch)
+patch_method(board[0], "setPosition(Lcom/chessboard/vm/movesinput/yX;)V", board_patch)
 patch_method(activity[0], "z3(Lcom/chess/entities/GameEndData;Z)V",
              lambda method: insert_after_registers(
                  method,
