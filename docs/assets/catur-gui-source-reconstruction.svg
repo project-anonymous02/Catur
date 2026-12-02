@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1280" viewBox="0 0 720 1280">
+<defs><style>
+.bg{fill:#0d1117}.panel{fill:#13171f;stroke:#303946;stroke-width:2}.surface{fill:#1f2530}.txt{fill:#eff3f9;font-family:Arial,sans-serif}.muted{fill:#9ba6b7;font-family:Arial,sans-serif}.accent{fill:#64d2a0;font-family:Arial,sans-serif}.bold{font-weight:700}
+</style></defs>
+<rect width="720" height="1280" class="bg"/>
+<g opacity=".55">
+<rect x="115" y="90" width="488" height="488" fill="#9eaa9e"/>
+<path fill="#5b7767" d="M115 90h61v61h-61zm122 0h61v61h-61zm122 0h61v61h-61zm122 0h61v61h-61zM176 151h61v61h-61zm122 0h61v61h-61zm122 0h61v61h-61zm-244 122h61v61h-61zm122 0h61v61h-61zm122 0h61v61h-61zm122 0h61v61h-61zM115 395h61v61h-61zm122 0h61v61h-61zm122 0h61v61h-61zm122 0h61v61h-61zM176 456h61v61h-61zm122 0h61v61h-61zm122 0h61v61h-61zm122 0h61v61h-61z"/>
+</g>
+<rect x="42" y="285" width="636" height="943" rx="26" class="panel"/>
+<text x="68" y="330" class="txt bold" font-size="22">STOCKFISH 19 LITE</text><text x="635" y="326" class="txt" font-size="22">⌄</text>
+<text x="68" y="365" class="muted" font-size="13">Chess.com board connected · waiting for position</text>
+<rect x="68" y="382" width="112" height="42" rx="10" class="surface"/><text x="80" y="408" class="accent bold" font-size="13">ANALYSIS</text>
+<text x="196" y="408" class="txt bold" font-size="13">HUMAN MODE</text><text x="356" y="408" class="txt bold" font-size="13">AUTO MOVE</text>
+<text x="68" y="480" class="accent bold" font-size="38">--</text><text x="280" y="480" class="txt bold" font-size="17">BEST MOVE  --</text>
+<text x="68" y="526" class="txt" font-size="15">PV   Engine not started</text>
+<text x="68" y="568" class="muted bold" font-size="13">OPENING  Waiting for game history</text>
+<rect x="68" y="586" width="584" height="104" rx="12" class="surface"/>
+<text x="84" y="616" class="txt bold" font-size="16">GAME REVIEW</text><text x="84" y="650" class="txt" font-size="14">Finish a game to build the move-by-move analysis.</text>
+<path d="M82 755H638" stroke="#4b5665" stroke-width="2"/>
+<text x="68" y="816" class="muted" font-size="11">Engine estimates · centipawn-loss thresholds · not official Chess.com grades</text>
+<text x="68" y="850" class="muted bold" font-size="13">ANALYSIS DEPTH</text><path d="M83 879H637" stroke="#485464" stroke-width="7" stroke-linecap="round"/><path d="M83 879H348" stroke="#64d2a0" stroke-width="7" stroke-linecap="round"/><circle cx="348" cy="879" r="11" fill="#64d2a0"/>
+<text x="68" y="925" class="muted" font-size="12">FEN   Waiting for board…</text>
+<rect x="68" y="944" width="584" height="52" rx="12" class="surface"/><text x="228" y="977" class="txt bold" font-size="15">ANALYZE GAME</text>
+<rect x="68" y="1014" width="286" height="50" rx="11" class="surface"/><rect x="366" y="1014" width="286" height="50" rx="11" class="surface"/>
+<text x="91" y="1045" class="txt bold" font-size="14">Human Mode: Balanced</text><text x="420" y="1045" class="txt bold" font-size="14">Auto Move: Locked</text>
+<rect width="720" height="1280" fill="#000" opacity=".35"/>
+<rect x="104" y="472" width="512" height="392" rx="22" fill="#272e3a" stroke="#4b5869" stroke-width="2"/>
+<text x="140" y="516" class="txt bold" font-size="19">Human Mode · Engine strength</text>
+<g font-family="Arial,sans-serif" font-size="16" fill="#eff3f9">
+<circle cx="151" cy="565" r="9" stroke="#9ba6b7" stroke-width="2" fill="none"/><text x="180" y="571">Beginner</text><text x="495" y="571" class="muted" font-size="13">Level 0</text>
+<circle cx="151" cy="613" r="9" stroke="#9ba6b7" stroke-width="2" fill="none"/><text x="180" y="619">Casual</text><text x="495" y="619" class="muted" font-size="13">Level 4</text>
+<rect x="125" y="637" width="470" height="49" rx="10" fill="#334b44"/><circle cx="151" cy="661" r="9" stroke="#64d2a0" stroke-width="2" fill="none"/><circle cx="151" cy="661" r="4" fill="#64d2a0"/><text x="180" y="667" font-weight="700">Balanced</text><text x="495" y="667" class="muted" font-size="13">Level 10</text>
+<circle cx="151" cy="709" r="9" stroke="#9ba6b7" stroke-width="2" fill="none"/><text x="180" y="715">Club</text><text x="495" y="715" class="muted" font-size="13">Level 14</text>
+<circle cx="151" cy="757" r="9" stroke="#9ba6b7" stroke-width="2" fill="none"/><text x="180" y="763">Strong</text><text x="495" y="763" class="muted" font-size="13">Level 18</text>
+<circle cx="151" cy="805" r="9" stroke="#9ba6b7" stroke-width="2" fill="none"/><text x="180" y="811">Stockfish</text><text x="495" y="811" class="muted" font-size="13">Level 20</text>
+</g>
+<path d="M126 833H594" stroke="#444d5b"/><text x="510" y="852" class="accent bold" font-size="12">CANCEL</text>
+</svg>
