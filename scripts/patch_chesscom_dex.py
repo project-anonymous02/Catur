@@ -15,19 +15,15 @@ if len(board) != 1 or len(activity) != 1:
 
 def patch_method(path, signature, transform):
     source = path.read_text()
-    matches = list(re.finditer(r"(?m)^\.method[^\n]*" + re.escape(signature) + r"[^\n]*\n", source))
+    pattern = r"(?m)^\\.method[^\\n]*" + re.escape(signature) + r"[^\\n]*\\n"
+    matches = list(re.finditer(pattern, source))
     if len(matches) != 1:
-        diagnostics = ""
-        if path.name == "ChessBoardView.smali":
-            headers = re.findall(r"(?m)^\.method[^\n]*", source)
-            refs = [line.strip() for line in source.splitlines() if "->q:" in line]
-            diagnostics = "\nMETHOD_HEADERS:\n" + "\n".join(headers) + "\nQ_FIELD_REFERENCES:\n" + "\n".join(refs)
-        raise SystemExit(f"{path}: expected one method {signature}, found {len(matches)}{diagnostics}")
+        raise SystemExit(f"{path}: expected one method {signature}, found {len(matches)}")
     start = matches[0].start()
-    end = source.find("\n.end method", matches[0].end())
+    end = source.find("\\n.end method", matches[0].end())
     if end < 0:
         raise SystemExit(f"{path}: method terminator not found")
-    end += len("\n.end method")
+    end += len("\\n.end method")
     method = source[start:end]
     updated = transform(method)
     if updated == method:
@@ -38,7 +34,7 @@ def patch_method(path, signature, transform):
 def board_patch(method):
     if "ChessComPositionBridge;->onPositionUpdated" in method:
         raise SystemExit("board hook already present")
-    anchor = "iput-object v1, v0, Lcom/chess/chessboard/view/ChessBoardView;->q:Lcom/chess/chessboard/vm/movesinput/yX;"
+    anchor = "iput-object v1, v0, Lcom/chess/chessboard/view/ChessBoardView;->q:Lcom/chess/chessboard/vm/movesinput/y;"
     if method.count(anchor) != 1:
         raise SystemExit(f"expected exact board-state assignment once, got {method.count(anchor)}")
     if ".locals 20" not in method:
@@ -49,7 +45,7 @@ def board_patch(method):
     move-object/from16 v20, v0
     move-object/from16 v21, v1
     move-object/from16 v0, p1
-    iget-object v0, v0, Lcom/chess/chessboard/vm/movesinput/yX;->a:Lcom/chess/chessboard/variants/e;
+    iget-object v0, v0, Lcom/chess/chessboard/vm/movesinput/y;->a:Lcom/chess/chessboard/variants/e;
     invoke-interface {v0}, Lcom/chess/chessboard/variants/e;->o()Ljava/lang/String;
     move-result-object v1
     move-object/from16 v0, p0
@@ -66,10 +62,10 @@ def insert_after_registers(method, code):
     if index is None:
         raise SystemExit("method register declaration missing")
     lines[index + 1:index + 1] = code.splitlines()
-    return "\n".join(lines)
+    return "\\n".join(lines)
 
 
-patch_method(board[0], "setPosition(Lcom/chessboard/vm/movesinput/yX;)V", board_patch)
+patch_method(board[0], "setPosition(Lcom/chess/chessboard/vm/movesinput/y;)V", board_patch)
 patch_method(activity[0], "z3(Lcom/chess/entities/GameEndData;Z)V",
              lambda method: insert_after_registers(
                  method,
