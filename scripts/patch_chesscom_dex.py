@@ -15,14 +15,14 @@ if len(board) != 1 or len(activity) != 1:
 
 def patch_method(path, signature, transform):
     source = path.read_text()
-    matches = list(re.finditer(r"(?m)^\\.method[^\\n]*" + re.escape(signature) + r"[^\\n]*\\n", source))
+    matches = list(re.finditer(r"(?m)^\.method[^\n]*" + re.escape(signature) + r"[^\n]*\n", source))
     if len(matches) != 1:
         raise SystemExit(f"{path}: expected one method {signature}, found {len(matches)}")
     start = matches[0].start()
-    end = source.find("\\n.end method", matches[0].end())
+    end = source.find("\n.end method", matches[0].end())
     if end < 0:
         raise SystemExit(f"{path}: method terminator not found")
-    end += len("\\n.end method")
+    end += len("\n.end method")
     method = source[start:end]
     updated = transform(method)
     if updated == method:
@@ -33,7 +33,6 @@ def patch_method(path, signature, transform):
 def board_patch(method):
     if "ChessComPositionBridge;->onPositionUpdated" in method:
         raise SystemExit("board hook already present")
-    # This exact field/type pair was confirmed in the pinned Chess.com 4.10.31 APK.
     anchor = "iput-object v1, v0, Lcom/chess/chessboard/view/ChessBoardView;->q:Lcom/chess/chessboard/vm/movesinput/yX;"
     if method.count(anchor) != 1:
         raise SystemExit(f"expected exact board-state assignment once, got {method.count(anchor)}")
@@ -62,7 +61,7 @@ def insert_after_registers(method, code):
     if index is None:
         raise SystemExit("method register declaration missing")
     lines[index + 1:index + 1] = code.splitlines()
-    return "\\n".join(lines)
+    return "\n".join(lines)
 
 
 patch_method(board[0], "setPosition(Lcom/chess/chessboard/vm/movesinput/yX;)V", board_patch)
